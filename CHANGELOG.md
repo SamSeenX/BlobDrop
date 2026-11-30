@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.20.10] - 2026-11-30
+### Fixed
+- Footer Tip Inline Flow: Removed flexbox from `.footer-tip` in `src/styles/canvas.css`, eliminating disjointed flex columns that broke "Pro-Tip:" across multiple lines. Restored natural centered text flow so emojis, tags, and guidance sentences render seamlessly as a single continuous line.
+
+
 ## [1.20.9] - 2026-11-30
 ### Added
 - Rotating Gameplay Tips: Introduced `src/ui/tipRotator.js` to cycle helpful instructions in the footer every 12 seconds with a smooth 220ms fade transition. The rotating tip pool guides players on theme toggling (🌸/⚡), trajectory drag aiming and wall ricochets, the Next blob preview pill, tactile haptics and sound, merge chain score multipliers, and board reset protection.

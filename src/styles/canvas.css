@@ -96,17 +96,16 @@
   font-size: 11px;
   color: var(--text-muted);
   min-height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.35;
+  line-height: 1.4;
+  margin: 0 auto;
+  text-align: center;
   transition: opacity 0.22s ease, transform 0.22s ease;
   will-change: opacity, transform;
 }
 
 .footer-tip strong {
   color: var(--accent-rose);
-  margin-right: 3px;
+  font-weight: 800;
 }
 
 .footer-tip.tip-fading {
