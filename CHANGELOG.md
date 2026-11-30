@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.21.0] - 2026-11-30
+### Added
+- In-Modal Native AdMob & Hybrid Monetization: Refactored `src/ui/monetizationService.js` and `src/ui/promoManager.js` to serve non-intrusive native ads directly inside modal slots, completely eliminating intrusive full-screen interstitials and sticky banners during gameplay.
+- 90/10 Hybrid Waterfall with House Ad Fallback: On Android native builds, serves 90% AdMob native ads and 10% house ads, automatically falling back to house ads if AdMob returns no-fill or is offline. PWA web builds serve 100% house ads to adhere to AdMob web compliance.
+- 120px Modal Ad Slot Sizing: Updated `.promo-placeholder` in `src/styles/overlay.css` to 120px min-height to comply with AdMob `NativeAdTemplate.Small` constraints while maintaining generous padding for house ads.
+- Android APK Verified Compilation: Built and verified `app-debug.apk` (9.6MB) cleanly with Gradle in under 3 minutes.
+
+
 ## [1.20.10] - 2026-11-30
 ### Fixed
 - Footer Tip Inline Flow: Removed flexbox from `.footer-tip` in `src/styles/canvas.css`, eliminating disjointed flex columns that broke "Pro-Tip:" across multiple lines. Restored natural centered text flow so emojis, tags, and guidance sentences render seamlessly as a single continuous line.
