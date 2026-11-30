@@ -1,6 +1,6 @@
 import { audioManager } from '../audio/sound.js';
 import { fireVictoryConfetti, stopVictoryConfetti } from './confetti.js';
-import { renderCrossPromo } from './crossPromo.js';
+import { showModalAd, hideModalAd } from './promoManager.js';
 
 export function renderHighScoreModal(ui, score) {
   audioManager.play('victory');
@@ -10,7 +10,7 @@ export function renderHighScoreModal(ui, score) {
   }
 
   const promoSlot = document.getElementById('highScorePromoPlaceholder');
-  if (promoSlot) renderCrossPromo(promoSlot);
+  if (promoSlot) showModalAd(promoSlot, 'slot-highscore');
 
   const confettiCanvas = document.getElementById('highScoreConfettiCanvas');
   if (ui.highScoreOverlay) {
@@ -21,6 +21,8 @@ export function renderHighScoreModal(ui, score) {
 }
 
 export function cleanupHighScoreModal(ui) {
+  const promoSlot = document.getElementById('highScorePromoPlaceholder');
+  if (promoSlot) hideModalAd(promoSlot);
   const confettiCanvas = document.getElementById('highScoreConfettiCanvas');
   stopVictoryConfetti(confettiCanvas);
   if (ui?.highScoreOverlay) {

@@ -12,6 +12,9 @@ import { eventBus } from './core/eventBus.js';
 import { themeManager } from './core/themeManager.js';
 import { initThemeToggle } from './ui/themeToggle.js';
 import { initTipRotator } from './ui/tipRotator.js';
+import { initPauseModal } from './ui/pauseModal.js';
+import { initPromoSystem } from './ui/promoManager.js';
+import { audioManager } from './audio/sound.js';
 import { Capacitor } from '@capacitor/core';
 
 initErrorBoundary();
@@ -19,6 +22,7 @@ storage.initPersistence();
 themeManager.init();
 initThemeToggle();
 initTipRotator();
+initPauseModal();
 
 const unlockAudio = () => audioManager.initAudio();
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
@@ -58,9 +62,7 @@ const startOverlay = new StartOverlay({
 });
 initPwaPrompt();
 
-import('./ui/promoManager.js')
-  .then((m) => m.initPromoSystem?.())
-  .catch(() => {});
+initPromoSystem();
 
 eventBus.on('game:started', () => {
   tutorialController.startDemo();

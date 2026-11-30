@@ -194,6 +194,10 @@
           <p class="confirm-desc">
             Your current score and board progress will be reset.
           </p>
+          <div class="promo-slot-wrap">
+            <span class="promo-badge">FEATURED</span>
+            <div id="resetPromoPlaceholder" class="promo-placeholder"></div>
+          </div>
           <div class="confirm-actions">
             <button id="cancelResetBtn" class="action-btn cancel-btn">
               CANCEL
@@ -202,6 +206,26 @@
               RESTART
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Pause Modal Overlay -->
+      <div id="pauseOverlay" class="game-overlay hidden opacity-0 pointer-events-none">
+        <div class="overlay-modal modal-card pause-modal">
+          <div class="overlay-icon-wrap pause-badge">
+            <span>⏸️</span>
+          </div>
+          <h2 class="display-font pause-title">GAME PAUSED</h2>
+          <p class="pause-desc">
+            Take a breather! Your board and score are safely held.
+          </p>
+          <div class="promo-slot-wrap">
+            <span class="promo-badge">FEATURED</span>
+            <div id="pausePromoPlaceholder" class="promo-placeholder"></div>
+          </div>
+          <button id="resumeGameBtn" class="action-btn continue-btn">
+            RESUME GAME ▶️
+          </button>
         </div>
       </div>
     </div>

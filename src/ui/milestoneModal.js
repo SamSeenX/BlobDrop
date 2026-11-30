@@ -1,5 +1,6 @@
 import { audioManager } from '../audio/sound.js';
 import { fireVictoryConfetti, stopVictoryConfetti } from './confetti.js';
+import { showModalAd, hideModalAd } from './promoManager.js';
 
 export function renderMilestoneModal(ui, { currentTier, nextTier, isWin4096, isGodlike8192 }) {
   const isVictory = isWin4096 || isGodlike8192;
@@ -47,6 +48,8 @@ export function renderMilestoneModal(ui, { currentTier, nextTier, isWin4096, isG
 
   if (ui.milestoneOverlay) {
     ui.milestoneOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    const placeholder = ui.milestoneOverlay.querySelector('.promo-placeholder');
+    showModalAd(placeholder, isWin4096 ? 'slot-win-4096' : (isGodlike8192 ? 'slot-win-8192' : 'slot-milestone'));
   }
 
   if (isVictory) {
@@ -63,4 +66,6 @@ export function cleanupMilestoneModal(ui) {
   const modalContent = ui?.milestoneContent || document.getElementById('milestoneContent');
   modalContent?.classList.remove('milestone-win-flare');
   stopVictoryConfetti(confettiCanvas);
+  const placeholder = ui?.milestoneOverlay?.querySelector('.promo-placeholder');
+  hideModalAd(placeholder);
 }

@@ -18,9 +18,9 @@
 
 .modal-card {
   width: 100%;
-  max-width: 310px;
+  max-width: 324px;
   border-radius: var(--radius-xl);
-  padding: 24px 18px 20px;
+  padding: 24px 20px 20px;
   box-sizing: border-box;
   background: radial-gradient(circle at 50% 15%, rgba(30, 41, 59, 0.65), rgba(11, 15, 25, 0.96) 75%);
   border: 2px solid rgba(56, 189, 248, 0.45);
@@ -100,40 +100,47 @@
   50% { transform: scale(1.03); }
 }
 
-.confirm-modal { padding: 14px 16px; }
-.confirm-badge { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.confirm-modal { padding: 16px 18px 20px; max-width: 324px; }
+.confirm-badge {
+  width: 44px; height: 44px; font-size: 1.4rem; margin: 0 auto 6px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
 
 .confirm-title {
-  font-size: 1.55rem;
-  font-weight: 900;
-  color: #fbbf24;
-  margin-bottom: 6px;
+  font-size: 1.4rem; font-weight: 900; color: #fbbf24; margin-bottom: 4px;
 }
 
 .confirm-desc {
-  font-size: 13px;
-  color: var(--text-dim);
-  max-width: 260px;
-  line-height: 1.4;
-  margin-bottom: 20px;
+  font-size: 12px; color: var(--text-dim); max-width: 270px; line-height: 1.35; margin-bottom: 8px;
 }
 
 .confirm-actions {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  max-width: 280px;
+  display: flex; gap: 12px; width: 100%; max-width: 280px; margin-top: 8px;
 }
 
 .confirm-btn {
-  flex: 1; min-height: 48px; background: linear-gradient(90deg, #ef4444, #f43f5e); color: #ffffff;
+  flex: 1; min-height: 44px; background: linear-gradient(90deg, #ef4444, #f43f5e); color: #ffffff;
 }
 
 .cancel-btn {
-  flex: 1; min-height: 48px; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-main);
+  flex: 1; min-height: 44px; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-main);
 }
 
 .cancel-btn:hover {
-  background: rgba(51, 65, 85, 0.9);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(51, 65, 85, 0.9); border-color: rgba(255, 255, 255, 0.4);
+}
+
+.pause-modal { padding: 16px 18px 20px; max-width: 324px; }
+.pause-badge {
+  width: 44px; height: 44px; font-size: 1.4rem; margin: 0 auto 6px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+}
+.pause-title {
+  font-size: 1.4rem; font-weight: 900; color: #38bdf8; margin-bottom: 4px;
+}
+.pause-desc {
+  font-size: 12px; color: var(--text-dim); max-width: 270px; line-height: 1.35; margin-bottom: 8px;
+}
+.pause-modal .continue-btn {
+  margin-top: 8px;
 }
