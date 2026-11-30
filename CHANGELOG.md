@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.20.7] - 2026-11-30
+### Fixed
+- Modal Element Width Alignment: Harmonized all overlay interactive elements (`.action-btn`, `.promo-slot-wrap`, `.milestone-dare-box`, `.highscore-score-box`, and `.confirm-actions`) to a uniform 280px width across Game Over, Milestone, and High Score screens, eliminating 25px inset misalignments.
+- Victory Modal Pastel Contrast & Styling: Eliminated the dark slate navy container leak in pastel mode by introducing theme-adaptive styling in `src/styles/victoryModal.css`. Added high-contrast text styling for `.dare-question` on white cards, replacing unreadable white-on-white text with rich contrasting colors.
+- Pastel Theme Selector Corrections: Fixed `.cross-promo-tagline` selector in `src/styles/themePastel.css` (previously pointing to non-existent `.cross-promo-desc`), and added light pastel theme styling for `.cancel-btn` and `.confirm-title` in reset confirmation dialogs.
+- Modular Victory Stylesheet: Extracted 4096 / 8192 victory flare animations into `src/styles/victoryModal.css`, reducing `modal.css` to 139 lines and keeping all CSS files strictly under the 180-line ceiling.
+
+
 ## [1.20.6] - 2026-11-28
 ### Changed
 - Expanded Tonal Range for Ball Collisions: Lowered the fundamental collision frequency for smallest balls from 860 Hz down to 520 Hz with a mellowed 2.15 overtone ratio in `src/audio/sound.js`, eliminating shrill piercing tones while keeping a crisp ceramic clack.

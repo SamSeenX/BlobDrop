@@ -36,6 +36,9 @@
 }
 
 .highscore-score-box {
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(251, 191, 36, 0.4);
   border-radius: var(--radius-lg);
