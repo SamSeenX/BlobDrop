@@ -95,8 +95,21 @@
 .footer-tip {
   font-size: 11px;
   color: var(--text-muted);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.35;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  will-change: opacity, transform;
 }
 
 .footer-tip strong {
   color: var(--accent-rose);
+  margin-right: 3px;
+}
+
+.footer-tip.tip-fading {
+  opacity: 0;
+  transform: translateY(3px);
 }
