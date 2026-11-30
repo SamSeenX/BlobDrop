@@ -1,0 +1,74 @@
+/* Victory & Milestone Win Celebration Styles */
+.milestone-win-flare {
+  border-color: rgba(250, 204, 21, 0.75) !important;
+  box-shadow: 0 0 35px rgba(250, 204, 21, 0.35), 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+  animation: victory-halo 2.5s infinite ease-in-out;
+}
+
+.milestone-win-flare .milestone-badge {
+  background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+  animation: victory-badge-bounce 1.5s infinite ease-in-out;
+}
+
+.milestone-win-flare .milestone-title {
+  background: linear-gradient(90deg, #fef08a, #f59e0b, #fb7185, #fef08a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: victory-text-shine 2s linear infinite;
+  letter-spacing: 0.04em;
+  font-size: 1.65rem;
+}
+
+.dare-btn-pulse {
+  background: linear-gradient(135deg, #f43f5e 0%, #fb7185 45%, #facc15 100%) !important;
+  color: #020617 !important;
+  box-shadow: 0 4px 22px rgba(244, 63, 94, 0.5) !important;
+  animation: pulse-scale 1.8s infinite ease-in-out;
+}
+
+/* Pastel Theme Victory Adaptations */
+[data-theme="pastel"] .milestone-win-flare {
+  border-color: rgba(244, 114, 182, 0.8) !important;
+  background: radial-gradient(circle at 50% 12%, rgba(254, 240, 138, 0.4) 0%, rgba(255, 245, 248, 0.98) 65%) !important;
+  box-shadow: 0 0 35px rgba(244, 114, 182, 0.35), 0 10px 40px rgba(74, 29, 62, 0.15) !important;
+}
+
+[data-theme="pastel"] .milestone-win-flare .milestone-badge {
+  background: linear-gradient(135deg, #fde047, #f472b6, #fb7185);
+  box-shadow: 0 4px 20px rgba(244, 114, 182, 0.45);
+}
+
+[data-theme="pastel"] .milestone-win-flare .milestone-title {
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 50%, #f59e0b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px #831843;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 4px rgba(157, 23, 77, 0.3));
+}
+
+[data-theme="pastel"] .dare-btn-pulse {
+  background: linear-gradient(135deg, #f472b6 0%, #ec4899 45%, #fb923c 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(131, 24, 67, 0.5);
+  box-shadow: 0 4px 20px rgba(244, 114, 182, 0.5) !important;
+}
+
+@keyframes victory-halo {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(244, 63, 94, 0.5)); }
+}
+
+@keyframes victory-badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1) rotate(-3deg); }
+}
+
+@keyframes victory-text-shine {
+  to { background-position: 200% center; }
+}

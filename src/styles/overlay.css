@@ -44,7 +44,7 @@
 
 .promo-slot-wrap {
   width: 100%;
-  max-width: 300px;
+  max-width: 280px;
   margin-bottom: 16px;
   display: flex;
   flex-direction: column;
@@ -83,13 +83,13 @@
   flex-direction: column;
   gap: 10px;
   width: 100%;
-  max-width: 250px;
+  max-width: 280px;
   align-items: center;
 }
 
 .action-btn {
   width: 100%;
-  max-width: 250px;
+  max-width: 280px;
   min-height: 48px;
   background: linear-gradient(90deg, #f43f5e, #ec4899, #facc15);
   border: none;
