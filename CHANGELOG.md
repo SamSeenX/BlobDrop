@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.0] - 2026-11-30
+### Added
+- Production AdMob Integration: Configured real AdMob Application ID (`ca-app-pub-1715219312791477~1321158125`) in `AndroidManifest.xml` and Native Ad Unit ID (`ca-app-pub-1715219312791477/8133978489`) in `src/ui/monetizationService.js`. Verified live on Android Pixel 6 Pro with Google native ad validator passing cleanly.
+- Dedicated Game Pause Modal: Added `#pauseOverlay` with pause badge, title, description, and an in-modal native ad slot in `index.html` and `src/ui/pauseModal.js`, allowing players to take a breather with their score and board safely held.
+- In-Modal Native Ads on Pause and Restart: Integrated non-intrusive AdMob native small template ads into both `#pausePromoPlaceholder` and `#resetPromoPlaceholder` with pre-caching and automatic backoff retry.
+- 0% House Ads on Android: Configured native builds to serve 100% AdMob native ads, falling back to house cross-promos only after 3 consecutive load failures.
+
+### Fixed
+- Modal Conflict & Ghost Toggling: Fixed a bug where `engine.handleReset()` called `this.pause()`, which emitted `game:paused` and opened the Pause modal on top of the Restart Confirmation modal. Decoupled internal engine physics pause from user-facing pause menus by emitting `menu:pause:open` exclusively on explicit user pause actions.
+- Touch Event Bleeding: Removed redundant `pointerup` and `touchend` listeners from modal action buttons, preventing ghost taps and rapid toggling between menus on mobile touchscreens.
+- Subpixel Native Ad Geometry & Overlap Prevention: Increased `.promo-placeholder` height from 128px to 165px in `src/styles/overlay.css` and added `headlineFontSize: 13` and `callToActionFontSize: 12` in `src/ui/monetizationService.js`. Completely eliminated native Android view overflow, ensuring over 200px of clean vertical breathing room above CANCEL and RESTART action buttons.
+- Dynamic Import Chunking: Replaced dynamic `promoManager` import in `src/main.js` with static imports to resolve Vite build chunk warnings.
+
+
 ## [1.21.0] - 2026-11-30
 ### Added
 - In-Modal Native AdMob & Hybrid Monetization: Refactored `src/ui/monetizationService.js` and `src/ui/promoManager.js` to serve non-intrusive native ads directly inside modal slots, completely eliminating intrusive full-screen interstitials and sticky banners during gameplay.

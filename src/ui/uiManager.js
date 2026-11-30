@@ -3,6 +3,7 @@ import { storage } from '../core/storage.js';
 import { audioManager } from '../audio/sound.js';
 import { renderMilestoneModal, cleanupMilestoneModal } from './milestoneModal.js';
 import { renderHighScoreModal, cleanupHighScoreModal } from './highScoreModal.js';
+import { showModalAd, hideModalAd } from './promoManager.js';
 
 export class UIManager {
   constructor() {
@@ -48,6 +49,8 @@ export class UIManager {
     });
 
     this.pauseBtn?.addEventListener('click', () => {
+      const resetModal = document.getElementById('confirmResetOverlay');
+      if (resetModal && !resetModal.classList.contains('hidden')) return;
       eventBus.emit('game:pause:toggle');
     });
 
@@ -122,6 +125,8 @@ export class UIManager {
     eventBus.on('milestone:unlocked', (data) => this.handleMilestoneUI(data));
 
     eventBus.on('game:started', () => {
+      const placeholder = this.gameOverPromo?.querySelector('.promo-placeholder');
+      if (placeholder) hideModalAd(placeholder);
       if (this.gameOverlay) {
         this.gameOverlay.classList.add('opacity-0', 'pointer-events-none');
         setTimeout(() => this.gameOverlay?.classList.add('hidden'), 220);
@@ -139,22 +144,16 @@ export class UIManager {
         this.gameOverlay.classList.remove('hidden');
         requestAnimationFrame(() => {
           this.gameOverlay?.classList.remove('opacity-0', 'pointer-events-none');
+          const placeholder = this.gameOverPromo?.querySelector('.promo-placeholder');
+          if (placeholder) showModalAd(placeholder, 'slot-gameover');
         });
       }
     });
   }
 
-  handleMilestoneUI(data) {
-    renderMilestoneModal(this, data);
-  }
-
-  updateBestDisplay(score) {
-    if (this.bestDisplay) this.bestDisplay.innerText = score;
-  }
-
-  updateMuteUI(isEnabled) {
-    if (this.muteIcon) this.muteIcon.innerText = isEnabled ? '🔊' : '🔇';
-  }
+  handleMilestoneUI(data) { renderMilestoneModal(this, data); }
+  updateBestDisplay(score) { if (this.bestDisplay) this.bestDisplay.innerText = score; }
+  updateMuteUI(isEnabled) { if (this.muteIcon) this.muteIcon.innerText = isEnabled ? '🔊' : '🔇'; }
 
   bindStartAction(callback) {
     if (!this.actionBtn) return;

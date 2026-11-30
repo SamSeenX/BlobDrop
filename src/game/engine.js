@@ -23,7 +23,7 @@ export class Engine {
 
     this.dangerEl = document.getElementById('dangerLine');
     this.input = new InputHandler({ canvas: this.canvas, onAim: (x, y) => this.handleAim(x, y), onDrop: () => this.handleLaunch() });
-    const bus = { 'game:resume': () => this.resume(), 'game:pause:toggle': () => (this.gameState === 'PLAYING' ? this.pause() : this.resume()), 'game:reset': () => this.handleReset(), 'game:reset:confirmed': () => this.start() };
+    const bus = { 'game:resume': () => this.resume(), 'game:pause:toggle': () => this.togglePause(), 'game:reset': () => this.handleReset(), 'game:reset:confirmed': () => this.start() };
     Object.entries(bus).forEach(([ev, fn]) => eventBus.on(ev, fn));
     ['beforeunload', 'visibilitychange'].forEach(ev => window.addEventListener(ev, () => { if (!document.hidden && ev === 'visibilitychange') return; saveGameState(this); }));
     window.addEventListener('resize', () => this.resizeCanvas());
@@ -47,6 +47,11 @@ export class Engine {
     });
   }
 
+  togglePause() {
+    if (this.gameState === 'PLAYING') { this.pause(); eventBus.emit('menu:pause:open'); }
+    else if (this.gameState === 'PAUSED') { this.resume(); }
+  }
+
   pause() {
     if (this.gameState !== 'PLAYING') return;
     Object.assign(this, { gameState: 'PAUSED', isAiming: false, trajectory: null });
@@ -63,7 +68,11 @@ export class Engine {
   handleReset() {
     if (this.balls.length === 0 && this.score === 0) return this.start();
     const wasPlaying = this.gameState === 'PLAYING';
-    if (wasPlaying) this.pause();
+    if (wasPlaying) {
+      Object.assign(this, { gameState: 'PAUSED', isAiming: false, trajectory: null });
+      saveGameState(this);
+      eventBus.emit('game:paused');
+    }
     eventBus.emit('confirm:reset:open', { wasPlaying });
   }
 
@@ -125,39 +134,32 @@ export class Engine {
 
   handleLaunch() {
     if (this.gameState !== 'PLAYING' || !this.canDrop || this.isMuzzleBlocked) return;
-    this.isAiming = false;
     if (!this.trajectory) this.updateTrajectory();
-
     const { vx, vy } = launchBallData(this.trajectory, this.scale);
     this.balls.push(new Ball(this.originX, this.originY, this.currentTierIndex, false, vx, vy, this.scale));
     audioManager.play('drop');
-
     this.currentTierIndex = this.nextTierIndex;
     this.nextTierIndex = getRandomSpawnTier(this.highestTier);
     eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex] });
-    Object.assign(this, { trajectory: null, canDrop: false, spawnProgress: 0 });
+    Object.assign(this, { isAiming: false, trajectory: null, canDrop: false, spawnProgress: 0 });
     saveGameState(this);
     setTimeout(() => { this.canDrop = true; }, 320);
   }
 
   update() {
     if (this.gameState !== 'PLAYING') return;
-
     if (this.comboTimer > 0 && --this.comboTimer === 0) {
       this.comboMultiplier = 1;
       eventBus.emit('combo:reset');
     }
-
     if (this.spawnProgress < 1) this.spawnProgress = Math.min(1, this.spawnProgress + 0.065);
     updateParticles(this.particles);
 
     for (let i = 0; i < this.balls.length; i++) this.balls[i].update(this.width, this.height);
-
     this.balls = resolveCollisions({
       balls: this.balls, particles: this.particles, width: this.width, height: this.height,
       scale: this.scale, onMerge: (tierIdx, x, y) => this.handleMerge(tierIdx, x, y)
     });
-
     const spawnR = (TIERS[this.currentTierIndex]?.radius || 15) * this.scale;
     const danger = checkDangerLimit(this.balls, this.originX, this.originY, this.dangerY, spawnR);
     this.isMuzzleBlocked = danger.isMuzzleBlocked;

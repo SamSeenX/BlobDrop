@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
-const TEST_NATIVE_ID = 'ca-app-pub-3940256099942544/2247696110';
+export const PROD_NATIVE_ID = 'ca-app-pub-1715219312791477/8133978489';
+export const TEST_NATIVE_ID = 'ca-app-pub-3940256099942544/2247696110';
 
 class MonetizationService {
   constructor() {
@@ -8,6 +9,8 @@ class MonetizationService {
     this.initialized = false;
     this.nativeFeed = null;
     this.admob = null;
+    this.activeSlots = new Map();
+    this.slotListeners = new Map();
   }
 
   async init() {
@@ -21,10 +24,11 @@ class MonetizationService {
 
       await this.admob.initialize({
         requestTrackingAuthorization: true,
-        initializeForTesting: true
+        initializeForTesting: false
       });
 
       this.initialized = true;
+      await this.getOrCreateFeed('modal-feed');
       return true;
     } catch {
       this.initialized = false;
@@ -32,22 +36,26 @@ class MonetizationService {
     }
   }
 
-  async getOrCreateFeed(feedId = 'modal-feed', isPastel = true) {
+  async getOrCreateFeed(feedId = 'modal-feed') {
     if (!this.initialized || !this.NativeAdFeed) return null;
     if (this.nativeFeed) return this.nativeFeed;
 
+    const isPastel = document.documentElement.getAttribute('data-theme') === 'pastel';
     try {
       this.nativeFeed = await this.NativeAdFeed.create({
         feedId,
         template: this.NativeAdTemplate.Small,
-        isTesting: true,
-        adId: TEST_NATIVE_ID,
+        isTesting: false,
+        adId: PROD_NATIVE_ID,
+        androidScrollSnapshot: true,
         style: {
           backgroundColor: isPastel ? '#ffffff' : '#0f172a',
           cornerRadius: 12,
           headlineColor: isPastel ? '#3b233a' : '#f8fafc',
+          headlineFontSize: 13,
           callToActionBackgroundColor: isPastel ? '#f472b6' : '#38bdf8',
-          callToActionTextColor: '#ffffff'
+          callToActionTextColor: '#ffffff',
+          callToActionFontSize: 12
         }
       });
       return this.nativeFeed;
@@ -56,32 +64,73 @@ class MonetizationService {
     }
   }
 
-  async attachSlot(slotKey, element, onFailed) {
-    if (!this.initialized) return false;
-    try {
-      const isPastel = document.documentElement.getAttribute('data-theme') === 'pastel';
-      const feed = await this.getOrCreateFeed('modal-feed', isPastel);
-      if (!feed) return false;
+  async attachWithRetry(slotKey, element, onFinalFail, maxRetries = 3) {
+    if (!this.initialized || !element) {
+      onFinalFail?.();
+      return false;
+    }
 
-      if (onFailed && this.NativeAdPluginEvents) {
-        feed.addListener(this.NativeAdPluginEvents.FailedToLoad, (err) => {
-          if (err?.slotKey === slotKey) onFailed();
-        });
+    try {
+      const feed = await this.getOrCreateFeed('modal-feed');
+      if (!feed) {
+        onFinalFail?.();
+        return false;
       }
 
-      await feed.attach(slotKey, element);
+      this.detachSlot(element);
+      let attempts = 0;
+      let settled = false;
+
+      const failHandle = await feed.addListener(this.NativeAdPluginEvents.FailedToLoad, async (err) => {
+        if (settled || err?.slotKey !== slotKey) return;
+        attempts++;
+        if (attempts < maxRetries) {
+          setTimeout(async () => {
+            if (!settled && this.activeSlots.has(element)) {
+              try {
+                await feed.reload(slotKey);
+              } catch {
+                settled = true;
+                onFinalFail?.();
+              }
+            }
+          }, attempts * 900);
+        } else {
+          settled = true;
+          onFinalFail?.();
+        }
+      });
+
+      const loadHandle = await feed.addListener(this.NativeAdPluginEvents.Loaded, (data) => {
+        if (data?.slotKey === slotKey) {
+          settled = true;
+        }
+      });
+
+      this.slotListeners.set(element, [failHandle, loadHandle]);
+      feed.attach(slotKey, element);
+      this.activeSlots.set(element, slotKey);
       return true;
     } catch {
+      onFinalFail?.();
       return false;
     }
   }
 
   async detachSlot(element) {
-    if (!this.nativeFeed) return;
-    try {
-      await this.nativeFeed.detach(element);
-    } catch {
-      // Ignore
+    if (!element) return;
+    const listeners = this.slotListeners.get(element);
+    if (listeners) {
+      listeners.forEach((h) => h?.remove?.().catch?.(() => {}));
+      this.slotListeners.delete(element);
+    }
+    if (this.nativeFeed && this.activeSlots.has(element)) {
+      try {
+        await this.nativeFeed.detach(element);
+      } catch {
+        // Safe ignore
+      }
+      this.activeSlots.delete(element);
     }
   }
 }

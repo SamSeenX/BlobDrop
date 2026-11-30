@@ -77,10 +77,8 @@
 
 [data-theme="pastel"] .action-btn.secondary-btn,
 [data-theme="pastel"] .cancel-btn {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(244, 114, 182, 0.45);
-  color: #9d174d;
-  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.15);
+  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(244, 114, 182, 0.45);
+  color: #9d174d; box-shadow: 0 2px 8px rgba(244, 114, 182, 0.15);
 }
 
 [data-theme="pastel"] .danger-line { border-top-color: rgba(251, 113, 133, 0.6); }
@@ -113,7 +111,8 @@
 
 [data-theme="pastel"] .highscore-sub,
 [data-theme="pastel"] .overlay-sub,
-[data-theme="pastel"] .confirm-desc {
+[data-theme="pastel"] .confirm-desc,
+[data-theme="pastel"] .pause-desc {
   color: #831843;
   font-weight: 600;
 }
@@ -121,12 +120,17 @@
 [data-theme="pastel"] .overlay-title,
 [data-theme="pastel"] .milestone-title,
 [data-theme="pastel"] .confirm-title,
+[data-theme="pastel"] .pause-title,
 [data-theme="pastel"] .milestone-current {
   color: #fbbf24;
   -webkit-text-stroke: 1.25px #831843;
   paint-order: stroke fill;
   text-shadow: 0 2px 6px rgba(131, 24, 67, 0.4);
   filter: drop-shadow(0 2px 4px rgba(157, 23, 77, 0.25));
+}
+
+[data-theme="pastel"] .pause-badge {
+  background: linear-gradient(135deg, #f472b6, #c4b5fd);
 }
 
 [data-theme="pastel"] .highscore-title {
