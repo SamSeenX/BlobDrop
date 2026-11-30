@@ -60,7 +60,8 @@ BlobDrop is a viral physics-based 4096 number-merge puzzle built with high perfo
 - **AdBlock-Resilient Dual-Mode Monetization (`src/ui/promoManager.js`, `src/ui/crossPromo.js`, `src/ui/monetizationService.js`)**:
   - Non-blocking dynamic loader: Promotional modules are loaded asynchronously via dynamic `import()` in `main.js` with error isolation, guaranteeing that client-side adblock extensions (uBlock, AdGuard, Brave Shields) never halt game startup with `ERR_BLOCKED_BY_CLIENT`.
   - Neutralized asset naming: Files and DOM classes avoid adblock regex triggers by using `promo-` prefixes rather than `ad-` or `houseAds`.
-  - Native Android (Google AdMob): Uses `@capacitor-community/admob` via `monetizationService.js` to display bottom banners and preloaded interstitial ads upon Milestones and Game Over.
+  - In-Modal Native AdMob & Hybrid Monetization (`src/ui/promoManager.js`, `src/ui/monetizationService.js`): Refactored to serve non-intrusive native ads directly inside modal slots, completely eliminating intrusive full-screen interstitials and sticky banners during gameplay.
+  - 90/10 Hybrid Waterfall with House Ad Fallback: On Android native builds, serves 90% AdMob native ads and 10% house ads, automatically falling back to house ads if AdMob returns no-fill or is offline. PWA web builds serve 100% house ads to adhere to AdMob web compliance.
   - Web & PWA (Cross-Promo): Uses `src/ui/crossPromo.js` with auto-rotating cards promoting EloRun and ZenCash on the Google Play Store with direct click-throughs.
 - **Responsive Screen Normalization & Fair Viewport (`src/game/layout.js`, `src/styles/canvas.css`)**:
   - Enforced 2:3 aspect ratio containment: Regardless of screen resolution or orientation, `.canvas-wrapper` locks to 2:3 proportions, eliminating unfair vertical stacking advantages on tall or high-PPI screens.
