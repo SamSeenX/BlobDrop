@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.20.8] - 2026-11-30
+### Fixed
+- High Score Celebration Number Contrast: Resolved the white-on-white invisible text bug in the "NEW RECORD" score box on the High Score modal. In `src/styles/themePastel.css`, styled `.highscore-score-val` with rich vibrant violet (`#7c3aed`) and `.highscore-score-label` with crisp berry pink (`#be185d`), ensuring the shattered record score is clearly visible against white cards.
+
+
 ## [1.20.7] - 2026-11-30
 ### Fixed
 - Modal Element Width Alignment: Harmonized all overlay interactive elements (`.action-btn`, `.promo-slot-wrap`, `.milestone-dare-box`, `.highscore-score-box`, and `.confirm-actions`) to a uniform 280px width across Game Over, Milestone, and High Score screens, eliminating 25px inset misalignments.
