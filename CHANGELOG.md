@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.20.9] - 2026-11-30
+### Added
+- Rotating Gameplay Tips: Introduced `src/ui/tipRotator.js` to cycle helpful instructions in the footer every 12 seconds with a smooth 220ms fade transition. The rotating tip pool guides players on theme toggling (🌸/⚡), trajectory drag aiming and wall ricochets, the Next blob preview pill, tactile haptics and sound, merge chain score multipliers, and board reset protection.
+- Stable Footer Transition Ergonomics: In `src/styles/canvas.css`, established a stable minimum height and subtle vertical translation on `.footer-tip.tip-fading` to prevent layout shifts during gameplay.
+
+
 ## [1.20.8] - 2026-11-30
 ### Fixed
 - High Score Celebration Number Contrast: Resolved the white-on-white invisible text bug in the "NEW RECORD" score box on the High Score modal. In `src/styles/themePastel.css`, styled `.highscore-score-val` with rich vibrant violet (`#7c3aed`) and `.highscore-score-label` with crisp berry pink (`#be185d`), ensuring the shattered record score is clearly visible against white cards.

@@ -11,12 +11,14 @@ import { TIERS } from './config/tiers.js';
 import { eventBus } from './core/eventBus.js';
 import { themeManager } from './core/themeManager.js';
 import { initThemeToggle } from './ui/themeToggle.js';
+import { initTipRotator } from './ui/tipRotator.js';
 import { Capacitor } from '@capacitor/core';
 
 initErrorBoundary();
 storage.initPersistence();
 themeManager.init();
 initThemeToggle();
+initTipRotator();
 
 const unlockAudio = () => audioManager.initAudio();
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {

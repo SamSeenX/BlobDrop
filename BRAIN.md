@@ -33,6 +33,7 @@ BlobDrop is a viral physics-based 4096 number-merge puzzle built with high perfo
   - Pre-seeded starter basin: Seeds 6 to 8 settled blobs across the floor to eliminate the empty board feeling while maintaining balanced stack safety.
   - Instant zero-latency player takeover: Any pointerdown or touch event anywhere on the canvas wrapper immediately cancels active timeouts, clears the animation frame, and hands complete control to the player with zero lag.
 - **Touch Ergonomics & Header Actions (`src/ui/uiManager.js`, `src/ui/milestoneModal.js`, `src/styles/status.css`)**:
+  - Rotating gameplay instructions (`src/ui/tipRotator.js`, `src/styles/canvas.css`): Rotates tips every 12 seconds with a 220ms fade transition. Covers theme toggle (🌸/⚡), trajectory drag aiming, Next preview, audio/haptics, and reset protection without causing layout shifts.
   - Icon-only header action buttons: Circular 44px touch targets with no text labels prevent viewport overflow on narrow mobile screens and present clean iconography (`📲`, `🔄`, `⏸️`/`▶️`, `🔊`/`🔇`).
   - Active session reset protocol: The restart button (`🔄`) clears in-memory balls and saved state via `handleReset()`, featuring confirmation protection against accidental board losses during live games.
   - Tri-event input binding: Primary interactive buttons bind `pointerup`, `touchend`, and `click` with execution debouncing to eliminate 300ms mobile touch delays and avoid dropped taps on Android WebViews.
