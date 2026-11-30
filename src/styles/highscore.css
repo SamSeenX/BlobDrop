@@ -62,7 +62,7 @@
   font-family: var(--font-display, inherit);
   font-size: 1.85rem;
   font-weight: 900;
-  color: #ffffff;
+  color: var(--text-main, #ffffff);
 }
 
 .highscore-btn {
