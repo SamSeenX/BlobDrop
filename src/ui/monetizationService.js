@@ -1,7 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
 export const PROD_NATIVE_ID = 'ca-app-pub-1715219312791477/8133978489';
-export const TEST_NATIVE_ID = 'ca-app-pub-3940256099942544/2247696110';
 
 class MonetizationService {
   constructor() {

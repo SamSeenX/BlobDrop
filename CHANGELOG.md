@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.1] - 2026-12-01
+### Added
+- Android Web & PWA Play Store Banner: Added `src/ui/playStoreBanner.js` and `src/styles/playStoreBanner.css` to display a compact, dismissible "Get BlobDrop Full App" Google Play banner exclusively to Android users on mobile browsers and installed PWAs. Excluded native Play Store installs (`Capacitor.isNativePlatform()`), iOS devices, and desktop browsers.
+
+### Fixed
+- Always Prompt on Restart: Removed the empty-board early return in `src/game/engine.js` (`handleReset`) so pressing the restart button always displays the "RESTART GAME?" confirmation modal with CANCEL/RESTART actions and the in-modal native ad.
+- Production-Only Ad IDs: Removed the unused `TEST_NATIVE_ID` constant from `src/ui/monetizationService.js` so only the production AdMob unit ID remains in the codebase.
+
+
 ## [1.22.0] - 2026-11-30
 ### Added
 - Production AdMob Integration: Configured real AdMob Application ID (`ca-app-pub-1715219312791477~1321158125`) in `AndroidManifest.xml` and Native Ad Unit ID (`ca-app-pub-1715219312791477/8133978489`) in `src/ui/monetizationService.js`. Verified live on Android Pixel 6 Pro with Google native ad validator passing cleanly.

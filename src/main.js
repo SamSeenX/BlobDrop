@@ -7,6 +7,7 @@ import { ConfirmModal } from './ui/confirmModal.js';
 import { TutorialController } from './game/tutorial.js';
 import { StartOverlay } from './ui/startOverlay.js';
 import { initPwaPrompt } from './ui/pwaPrompt.js';
+import { initPlayStoreBanner } from './ui/playStoreBanner.js';
 import { TIERS } from './config/tiers.js';
 import { eventBus } from './core/eventBus.js';
 import { themeManager } from './core/themeManager.js';
@@ -61,6 +62,7 @@ const startOverlay = new StartOverlay({
   onNewGame: () => engine.start()
 });
 initPwaPrompt();
+initPlayStoreBanner();
 
 initPromoSystem();
 
