@@ -66,7 +66,6 @@ export class Engine {
   }
 
   handleReset() {
-    if (this.balls.length === 0 && this.score === 0) return this.start();
     const wasPlaying = this.gameState === 'PLAYING';
     if (wasPlaying) {
       Object.assign(this, { gameState: 'PAUSED', isAiming: false, trajectory: null });
