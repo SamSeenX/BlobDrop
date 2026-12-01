@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.3] - 2026-12-01
+### Added
+- Privacy Policy & Release Signing Setup: Added `public/privacy.html` (live at `https://blob.samseen.dev/privacy.html`), configured gitignored upload keystore signing in `android/app/build.gradle` (`versionCode 1`, `versionName "1.22.2"`), and created `docs/PLAY_STORE_PUBLISHING_GUIDE.md` with complete Play Console submission instructions and copy-paste metadata.
+
+
 ## [1.22.2] - 2026-12-01
 ### Added
 - Start & Resume Session Ads: Updated `src/ui/startOverlay.js` and `src/main.js` so `#gameOverPromo` is populated on both Start and Resume Session overlays (serving AdMob native ads on native Android and house ads on web/PWA).
