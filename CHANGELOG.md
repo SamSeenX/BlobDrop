@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.4] - 2026-12-01
+### Added
+- R8 Minification & Embedded Deobfuscation: Enabled `minifyEnabled true` and `shrinkResources true` in `android/app/build.gradle` with Capacitor, WebView, and AdMob keep rules in `android/app/proguard-rules.pro`. Verified `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map` is embedded in `app-release.aab` (shrinking bundle size from 7.0M to 6.1M and eliminating Play Console deobfuscation warnings).
+
+
 ## [1.22.3] - 2026-12-01
 ### Added
 - Privacy Policy & Release Signing Setup: Added `public/privacy.html` (live at `https://blob.samseen.dev/privacy.html`), configured gitignored upload keystore signing in `android/app/build.gradle` (`versionCode 1`, `versionName "1.22.2"`), and created `docs/PLAY_STORE_PUBLISHING_GUIDE.md` with complete Play Console submission instructions and copy-paste metadata.
