@@ -1,8 +1,11 @@
 import { hasSavedGame, getSavedGameScore } from '../game/stateStorage.js';
 import { eventBus } from '../core/eventBus.js';
+import { showModalAd } from './promoManager.js';
 
 export class StartOverlay {
   constructor({ onResume, onNewGame }) {
+    this.overlay = document.getElementById('gameOverlay');
+    this.promoWrap = document.getElementById('gameOverPromo');
     this.resumeBtn = document.getElementById('resumeBtn');
     this.resumeScore = document.getElementById('resumeScore');
     this.actionBtn = document.getElementById('actionBtn');
@@ -17,6 +20,16 @@ export class StartOverlay {
   init() {
     this.checkSavedGame();
     this.bindEvents();
+  }
+
+  showInitialPromo() {
+    if (!this.overlay || this.overlay.classList.contains('hidden')) return;
+    if (!this.promoWrap) return;
+    this.promoWrap.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      const placeholder = this.promoWrap?.querySelector('.promo-placeholder');
+      if (placeholder) showModalAd(placeholder, 'slot-start');
+    });
   }
 
   checkSavedGame() {
@@ -48,8 +61,6 @@ export class StartOverlay {
     };
 
     this.resumeBtn?.addEventListener('click', triggerResume);
-    this.resumeBtn?.addEventListener('pointerup', triggerResume);
-    this.resumeBtn?.addEventListener('touchend', triggerResume);
 
     eventBus.on('game:over', () => {
       this.resumeBtn?.classList.add('hidden');
