@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.2] - 2026-12-01
+### Added
+- Start & Resume Session Ads: Updated `src/ui/startOverlay.js` and `src/main.js` so `#gameOverPromo` is populated on both Start and Resume Session overlays (serving AdMob native ads on native Android and house ads on web/PWA).
+- High-Contrast Play Store Banner: Upgraded `src/styles/playStoreBanner.css` and `index.html` with the official `/icon-192.png` app icon, high-contrast dark/berry gradient cards, benefit-focused copy, and an animated `INSTALL` CTA pill.
+
+
 ## [1.22.1] - 2026-12-01
 ### Added
 - Android Web & PWA Play Store Banner: Added `src/ui/playStoreBanner.js` and `src/styles/playStoreBanner.css` to display a compact, dismissible "Get BlobDrop Full App" Google Play banner exclusively to Android users on mobile browsers and installed PWAs. Excluded native Play Store installs (`Capacitor.isNativePlatform()`), iOS devices, and desktop browsers.

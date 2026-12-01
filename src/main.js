@@ -64,7 +64,9 @@ const startOverlay = new StartOverlay({
 initPwaPrompt();
 initPlayStoreBanner();
 
-initPromoSystem();
+initPromoSystem().then(() => {
+  startOverlay.showInitialPromo();
+});
 
 eventBus.on('game:started', () => {
   tutorialController.startDemo();
