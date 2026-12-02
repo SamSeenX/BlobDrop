@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.22.6] - 2026-12-02
 ### Added
 - Share Card Loading Spinner: Added an instant `.share-spinner` indicator (`CREATING...`) and double-tap lock on `#gameOverShareBtn`, `#milestoneShareBtn`, and `#highScoreShareBtn` while the collector card renders and opens the share sheet.
 - Merge Modal Settle Delay: Added a `180ms` settle delay in `src/game/engine.js` (`scheduleModal`) before pausing for Milestone or New High Score modals, allowing merge squash/wobbles to finish while keeping `+pts` floating scores and burst particles visible in Share Card snapshots.
