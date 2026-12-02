@@ -123,7 +123,10 @@ export class Engine {
     if (this.sessionStartBest > 0 && !this.hasCelebratedBest && this.score > this.sessionStartBest) {
       this.hasCelebratedBest = true;
       this.pause();
-      eventBus.emit('highscore:unlocked', { score: this.score });
+      eventBus.emit('highscore:unlocked', {
+        score: this.score,
+        highestTier: TIERS[this.highestTier]?.name || '2'
+      });
       return;
     }
 

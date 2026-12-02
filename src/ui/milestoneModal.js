@@ -11,11 +11,12 @@ export function renderMilestoneModal(ui, { currentTier, nextTier, score = 0, isW
   const isVictory = isWin4096 || isGodlike8192;
   audioManager.play(isVictory ? 'victory' : 'milestone');
   activeMilestoneVal = Number(currentTier?.name) || 0;
-  activeSharePayload = isVictory ? {
+  const canShare = activeMilestoneVal >= 1024 || isVictory;
+  activeSharePayload = canShare ? {
     score,
     bestScore: Math.max(ui.highScore || 0, score),
     maxBlob: activeMilestoneVal,
-    trigger: isGodlike8192 ? '8192' : '4096'
+    trigger: String(activeMilestoneVal || (isGodlike8192 ? '8192' : '4096'))
   } : null;
 
   const confettiCanvas = document.getElementById('confettiCanvas');
@@ -66,7 +67,7 @@ export function renderMilestoneModal(ui, { currentTier, nextTier, score = 0, isW
 
   const shareBtn = document.getElementById('milestoneShareBtn');
   if (shareBtn) {
-    shareBtn.classList.toggle('hidden', !isVictory);
+    shareBtn.classList.toggle('hidden', !activeSharePayload);
     shareBtn.onclick = () => activeSharePayload && shareScoreCard(activeSharePayload);
   }
 

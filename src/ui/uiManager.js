@@ -84,8 +84,8 @@ export class UIManager {
     this.highScoreContinueBtn?.addEventListener('pointerup', closeHighScore);
     this.highScoreContinueBtn?.addEventListener('touchend', closeHighScore);
 
-    eventBus.on('highscore:unlocked', ({ score }) => {
-      renderHighScoreModal(this, score);
+    eventBus.on('highscore:unlocked', (data) => {
+      renderHighScoreModal(this, data);
     });
 
     eventBus.on('score:update', ({ score }) => {
