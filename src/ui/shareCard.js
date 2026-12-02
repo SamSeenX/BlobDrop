@@ -4,13 +4,13 @@ import { trackEvent } from '../core/analytics.js';
 const CARD_W = 720;
 const CARD_H = 1280;
 
-function getRarity(maxBlob) {
-  if (maxBlob >= 8192) return { label: 'MYTHIC', dark: '#f0abfc', light: '#a21caf' };
-  if (maxBlob >= 4096) return { label: 'LEGENDARY', dark: '#67e8f9', light: '#0891b2' };
-  if (maxBlob >= 2048) return { label: 'DIAMOND', dark: '#6ee7b7', light: '#059669' };
-  if (maxBlob >= 1024) return { label: 'RUBY', dark: '#fb7185', light: '#e11d48' };
-  if (maxBlob >= 256) return { label: 'GOLD', dark: '#fde047', light: '#d97706' };
-  if (maxBlob >= 64) return { label: 'SILVER', dark: '#c7d2fe', light: '#4f46e5' };
+function getRarity(score) {
+  if (score >= 140000) return { label: 'MYTHIC', dark: '#f0abfc', light: '#a21caf' };
+  if (score >= 120000) return { label: 'LEGENDARY', dark: '#67e8f9', light: '#0891b2' };
+  if (score >= 100000) return { label: 'DIAMOND', dark: '#6ee7b7', light: '#059669' };
+  if (score >= 80000) return { label: 'RUBY', dark: '#fb7185', light: '#e11d48' };
+  if (score >= 65000) return { label: 'GOLD', dark: '#fde047', light: '#d97706' };
+  if (score >= 50000) return { label: 'SILVER', dark: '#c7d2fe', light: '#4f46e5' };
   return { label: 'BRONZE', dark: '#fed7aa', light: '#c2410c' };
 }
 
@@ -51,7 +51,7 @@ export async function generateShareCardBlob({ score = 0, bestScore = 0, maxBlob 
   canvas.height = CARD_H;
   const ctx = canvas.getContext('2d');
   const isPastel = document.documentElement.getAttribute('data-theme') === 'pastel';
-  const rarity = getRarity(maxBlob);
+  const rarity = getRarity(Number(score) || 0);
   const badgeColor = isPastel ? rarity.light : rarity.dark;
 
   // Outer holographic border
@@ -77,7 +77,7 @@ export async function generateShareCardBlob({ score = 0, bestScore = 0, maxBlob 
   ctx.font = '900 14px Outfit, Arial, sans-serif';
   const badgeW = Math.max(124, ctx.measureText(rarity.label).width + 44);
   const badgeX = CARD_W - 42 - badgeW;
-  ctx.fillStyle = isPastel ? '#ffffff' : 'rgba(6, 182, 212, 0.16)';
+  ctx.fillStyle = isPastel ? '#ffffff' : `${badgeColor}29`;
   ctx.strokeStyle = badgeColor;
   ctx.lineWidth = 1.8;
   roundRectPath(ctx, badgeX, 52, badgeW, 38, 19);
