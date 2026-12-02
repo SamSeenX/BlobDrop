@@ -78,7 +78,7 @@ export class UIManager {
       if (this.highScore >= 500) maybeRequestReview();
     };
     this.gameOverShareBtn?.addEventListener('click', () => {
-      if (this.lastGameOverStats) shareScoreCard(this.lastGameOverStats);
+      if (this.lastGameOverStats) shareScoreCard({ ...this.lastGameOverStats, button: this.gameOverShareBtn });
     });
     this.highScoreContinueBtn?.addEventListener('click', closeHighScore);
     this.highScoreContinueBtn?.addEventListener('pointerup', closeHighScore);

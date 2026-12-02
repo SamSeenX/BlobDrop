@@ -68,7 +68,7 @@ export function renderMilestoneModal(ui, { currentTier, nextTier, score = 0, isW
   const shareBtn = document.getElementById('milestoneShareBtn');
   if (shareBtn) {
     shareBtn.classList.toggle('hidden', !activeSharePayload);
-    shareBtn.onclick = () => activeSharePayload && shareScoreCard(activeSharePayload);
+    shareBtn.onclick = () => activeSharePayload && shareScoreCard({ ...activeSharePayload, button: shareBtn });
   }
 
   if (isVictory) {

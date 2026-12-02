@@ -14,7 +14,7 @@ export function renderHighScoreModal(ui, data) {
 
   const shareBtn = document.getElementById('highScoreShareBtn');
   if (shareBtn) {
-    shareBtn.onclick = () => shareScoreCard({ score, bestScore: score, maxBlob, trigger: 'highscore' });
+    shareBtn.onclick = () => shareScoreCard({ score, bestScore: score, maxBlob, trigger: 'highscore', button: shareBtn });
   }
 
   const promoSlot = document.getElementById('highScorePromoPlaceholder');

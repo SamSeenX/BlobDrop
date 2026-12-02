@@ -18,7 +18,7 @@ export class Engine {
       aimPos: { x: 180, y: 300 }, balls: [], particles: [], score: 0, gameState: 'START', isAiming: false,
       currentTierIndex: 0, nextTierIndex: 1, highestTier: 0, unlockedMilestones: new Set(), canDrop: true,
       comboMultiplier: 1, comboTimer: 0, trajectory: null, spawnProgress: 1, dangerTimer: 0, isMuzzleBlocked: false,
-      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false
+      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null
     });
 
     this.dangerEl = document.getElementById('dangerLine');
@@ -66,6 +66,7 @@ export class Engine {
   }
 
   handleReset() {
+    clearTimeout(this.pendingModalTimer);
     const wasPlaying = this.gameState === 'PLAYING';
     if (wasPlaying) {
       Object.assign(this, { gameState: 'PAUSED', isAiming: false, trajectory: null });
@@ -80,13 +81,14 @@ export class Engine {
   }
 
   start() {
+    clearTimeout(this.pendingModalTimer);
     clearSavedGameState(); clearActiveContacts();
     Object.assign(this, {
       balls: [], particles: [], score: 0, highestTier: 0, comboMultiplier: 1, comboTimer: 0,
       dangerTimer: 0, isMuzzleBlocked: false, gameState: 'PLAYING', canDrop: true,
       currentTierIndex: getRandomSpawnTier(0), nextTierIndex: getRandomSpawnTier(0),
       trajectory: null, isAiming: false, spawnProgress: 0.15,
-      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false
+      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null
     });
     this.unlockedMilestones.clear();
     this.dangerEl?.classList.remove('danger-active');
@@ -97,6 +99,7 @@ export class Engine {
 
   triggerGameOver() {
     if (this.gameState === 'GAMEOVER') return;
+    clearTimeout(this.pendingModalTimer);
     this.gameState = 'GAMEOVER';
     this.dangerEl?.classList.remove('danger-active');
     clearSavedGameState();
@@ -105,6 +108,15 @@ export class Engine {
       score: this.score,
       highestTier: TIERS[this.highestTier]?.name || '2'
     });
+  }
+
+  scheduleModal(eventName, payload, delay = 180) {
+    clearTimeout(this.pendingModalTimer);
+    this.pendingModalTimer = setTimeout(() => {
+      if (this.gameState !== 'PLAYING') return;
+      this.pause();
+      eventBus.emit(eventName, { ...payload, score: this.score, highestTier: TIERS[this.highestTier]?.name || '2' });
+    }, delay);
   }
 
   handleMerge(tierIndex, spawnX, spawnY) {
@@ -122,22 +134,16 @@ export class Engine {
 
     if (this.sessionStartBest > 0 && !this.hasCelebratedBest && this.score > this.sessionStartBest) {
       this.hasCelebratedBest = true;
-      this.pause();
-      eventBus.emit('highscore:unlocked', {
-        score: this.score,
-        highestTier: TIERS[this.highestTier]?.name || '2'
-      });
+      this.scheduleModal('highscore:unlocked', {});
       return;
     }
 
     const m = checkMilestone(newTier, this.unlockedMilestones);
     if (!m.isMilestone) return;
-    this.pause();
     const nextTier = m.nextMilestoneIndex !== null ? TIERS[m.nextMilestoneIndex] : null;
-    eventBus.emit('milestone:unlocked', {
+    this.scheduleModal('milestone:unlocked', {
       currentTier: TIERS[m.currentTierIndex],
       nextTier,
-      score: this.score,
       isWin4096: m.isWin4096,
       isGodlike8192: m.isGodlike8192
     });

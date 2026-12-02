@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.6] - 2026-12-02
+### Added
+- Share Card Loading Spinner: Added an instant `.share-spinner` indicator (`CREATING...`) and double-tap lock on `#gameOverShareBtn`, `#milestoneShareBtn`, and `#highScoreShareBtn` while the collector card renders and opens the share sheet.
+- Merge Modal Settle Delay: Added a `180ms` settle delay in `src/game/engine.js` (`scheduleModal`) before pausing for Milestone or New High Score modals, allowing merge squash/wobbles to finish while keeping `+pts` floating scores and burst particles visible in Share Card snapshots.
+
 ## [1.22.5] - 2026-12-02
 ### Fixed & Added
 - Collector Share Cards & Native Share: Added `src/ui/shareCard.js` to render theme-adaptive (Dark & Pastel) `720 x 1280` collector cards with full-width `2:3` live board snapshots (cleanly excluding trajectory and danger lines), dynamic rarity badges (`BRONZE` to `MYTHIC`), `SCORE`, `BEST RECORD`, `MAX BLOB`, and bottom-center watermark (`BLOBDROP: 4096 • blob.samseen.dev`). Wired to `4096`, `8192`, and Game Over modals using `@capacitor/share` + `@capacitor/filesystem` on native Android and Web Share / PNG download fallback on web.
