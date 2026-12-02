@@ -1,12 +1,20 @@
 import { audioManager } from '../audio/sound.js';
 import { fireVictoryConfetti, stopVictoryConfetti } from './confetti.js';
 import { showModalAd, hideModalAd } from './promoManager.js';
+import { shareScoreCard } from './shareCard.js';
 
-export function renderHighScoreModal(ui, score) {
+export function renderHighScoreModal(ui, data) {
+  const score = typeof data === 'object' ? (data?.score || 0) : (data || 0);
+  const maxBlob = typeof data === 'object' ? (Number(data?.highestTier) || 2) : 2;
   audioManager.play('victory');
 
   if (ui.highScoreModalValue) {
     ui.highScoreModalValue.innerText = score;
+  }
+
+  const shareBtn = document.getElementById('highScoreShareBtn');
+  if (shareBtn) {
+    shareBtn.onclick = () => shareScoreCard({ score, bestScore: score, maxBlob, trigger: 'highscore' });
   }
 
   const promoSlot = document.getElementById('highScorePromoPlaceholder');

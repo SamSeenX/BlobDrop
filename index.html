@@ -19,17 +19,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/index.css">
-  <!-- Google Tag Manager (Web Version Tracking) -->
+  <!-- Google Analytics 4 (All Platforms: Android APK, PWA, Web) -->
   <script>
-    if (!window.Capacitor || (typeof window.Capacitor.isNativePlatform === 'function' && !window.Capacitor.isNativePlatform())) {
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      const gtm = document.createElement('script');
-      gtm.async = true;
-      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MF7CCGCT';
-      document.head.appendChild(gtm);
-    }
+    (function(w, d) {
+      var isNative = Boolean(w.Capacitor && typeof w.Capacitor.isNativePlatform === 'function' && w.Capacitor.isNativePlatform());
+      var isPwa = !isNative && (w.matchMedia('(display-mode: standalone)').matches || w.navigator.standalone === true);
+      var appPlatform = isNative ? 'android_apk' : (isPwa ? 'pwa' : 'web');
+      var ua = navigator.userAgent || '';
+      var deviceOs = /android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'desktop');
+      var virtualUrl = w.location.href;
+      if (isNative) {
+        virtualUrl = 'https://blob.samseen.dev/?utm_source=android_apk&utm_medium=playstore_app';
+      } else if (isPwa && !w.location.search.includes('utm_source')) {
+        virtualUrl = 'https://blob.samseen.dev/?utm_source=pwa&utm_medium=standalone';
+      }
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function(){w.dataLayer.push(arguments);};
+      w.gtag('js', new Date());
+      w.gtag('config', 'G-VX59JGH21Q', {
+        page_location: virtualUrl,
+        app_platform: appPlatform,
+        device_os: deviceOs
+      });
+      var ga = d.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VX59JGH21Q';
+      d.head.appendChild(ga);
+    })(window, document);
   </script>
 </head>
 <body>
@@ -123,6 +139,9 @@
             <button id="actionBtn" class="action-btn">
               PLAY NOW
             </button>
+            <button id="gameOverShareBtn" class="action-btn share-btn hidden">
+              SHARE 🃏
+            </button>
           </div>
         </div>
       </div>
@@ -154,6 +173,9 @@
           <button id="milestoneContinueBtn" class="action-btn continue-btn">
             CONTINUE
           </button>
+          <button id="milestoneShareBtn" class="action-btn share-btn hidden">
+            SHARE 🃏
+          </button>
         </div>
       </div>
 
@@ -178,6 +200,9 @@
           </div>
           <button id="highScoreContinueBtn" class="action-btn continue-btn highscore-btn">
             KEEP GOING 🚀
+          </button>
+          <button id="highScoreShareBtn" class="action-btn share-btn">
+            SHARE 🃏
           </button>
         </div>
       </div>

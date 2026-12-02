@@ -4,6 +4,8 @@ import { audioManager } from '../audio/sound.js';
 import { renderMilestoneModal, cleanupMilestoneModal } from './milestoneModal.js';
 import { renderHighScoreModal, cleanupHighScoreModal } from './highScoreModal.js';
 import { showModalAd, hideModalAd } from './promoManager.js';
+import { shareScoreCard } from './shareCard.js';
+import { recordGameCompleted, maybeRequestReview } from '../core/reviewManager.js';
 
 export class UIManager {
   constructor() {
@@ -17,6 +19,7 @@ export class UIManager {
     this.overlayTitle = document.getElementById('overlayTitle');
     this.overlaySub = document.getElementById('overlaySub');
     this.actionBtn = document.getElementById('actionBtn');
+    this.gameOverShareBtn = document.getElementById('gameOverShareBtn');
     this.gameOverPromo = document.getElementById('gameOverPromo');
     this.muteBtn = document.getElementById('muteBtn');
     this.muteIcon = document.getElementById('muteIcon');
@@ -72,13 +75,17 @@ export class UIManager {
       e?.stopPropagation?.();
       cleanupHighScoreModal(this);
       eventBus.emit('game:resume');
+      if (this.highScore >= 500) maybeRequestReview();
     };
+    this.gameOverShareBtn?.addEventListener('click', () => {
+      if (this.lastGameOverStats) shareScoreCard(this.lastGameOverStats);
+    });
     this.highScoreContinueBtn?.addEventListener('click', closeHighScore);
     this.highScoreContinueBtn?.addEventListener('pointerup', closeHighScore);
     this.highScoreContinueBtn?.addEventListener('touchend', closeHighScore);
 
-    eventBus.on('highscore:unlocked', ({ score }) => {
-      renderHighScoreModal(this, score);
+    eventBus.on('highscore:unlocked', (data) => {
+      renderHighScoreModal(this, data);
     });
 
     eventBus.on('score:update', ({ score }) => {
@@ -132,13 +139,17 @@ export class UIManager {
         setTimeout(() => this.gameOverlay?.classList.add('hidden'), 220);
       }
       this.gameOverPromo?.classList.add('hidden');
+      this.gameOverShareBtn?.classList.add('hidden');
     });
 
-    eventBus.on('game:over', ({ score }) => {
+    eventBus.on('game:over', ({ score, highestTier }) => {
+      recordGameCompleted();
+      this.lastGameOverStats = { score, bestScore: this.highScore, maxBlob: Number(highestTier) || 2, trigger: 'gameover' };
       if (this.overlayEmoji) this.overlayEmoji.innerText = '💀';
       if (this.overlayTitle) this.overlayTitle.innerText = 'BLOBS OVERFLOWED!';
       if (this.overlaySub) this.overlaySub.innerText = `Final Score: ${score} (Best: ${this.highScore})`;
       this.gameOverPromo?.classList.remove('hidden');
+      this.gameOverShareBtn?.classList.remove('hidden');
       if (this.actionBtn) this.actionBtn.innerText = 'TRY AGAIN';
       if (this.gameOverlay) {
         this.gameOverlay.classList.remove('hidden');
