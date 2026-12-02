@@ -27,14 +27,18 @@ function getVirtualLocation(platform) {
 
 export function trackEvent(eventName, params = {}) {
   const platform = getAppPlatform();
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: eventName,
+  const payload = {
     app_platform: platform,
     device_os: getDeviceOs(),
     page_location: getVirtualLocation(platform),
     ...params
-  });
+  };
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, payload);
+  } else {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...payload });
+  }
 }
 
 export function initAnalytics() {

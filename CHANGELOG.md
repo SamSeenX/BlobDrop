@@ -4,8 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [1.22.5] - 2026-12-02
 ### Fixed & Added
-- Google Tag Manager & GA4 Realtime Fix: Fixed `index.html` to push standard GTM `gtm.start` (`event: 'gtm.js'`) and removed the native Capacitor block so tracking runs across Android Play Store APK (`android_apk`), PWA (`pwa`), and Web (`web`).
-- Behavioral & Channel Analytics: Added `src/core/analytics.js` to push `app_platform`, `device_os`, virtual UTM `page_location` tags, and gameplay events (`app_session_start`, `game_start`, `game_over`, `milestone_unlocked`, `new_high_score`, `theme_toggle`, `play_banner_click`) into `window.dataLayer`.
+- Direct GA4 Tracking (`G-VX59JGH21Q`): Replaced GTM container loading in `index.html` with direct `gtag.js` (`G-VX59JGH21Q`) across Android Play Store APK (`android_apk`), PWA (`pwa`), and Web (`web`), eliminating the native Capacitor block and zero-GTM-tag gap.
+- Behavioral & Channel Analytics: Added `src/core/analytics.js` to dispatch `app_platform`, `device_os`, virtual UTM `page_location` tags, and gameplay events (`app_session_start`, `game_start`, `game_over`, `milestone_unlocked`, `new_high_score`, `theme_toggle`, `play_banner_click`) directly via `gtag('event', ...)`.
 
 
 ## [1.22.4] - 2026-12-01
