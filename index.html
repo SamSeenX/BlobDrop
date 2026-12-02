@@ -19,17 +19,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/index.css">
-  <!-- Google Tag Manager (Web Version Tracking) -->
+  <!-- Google Tag Manager (All Platforms: Android APK, PWA, Web) -->
   <script>
-    if (!window.Capacitor || (typeof window.Capacitor.isNativePlatform === 'function' && !window.Capacitor.isNativePlatform())) {
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      const gtm = document.createElement('script');
+    (function(w, d) {
+      var isNative = Boolean(w.Capacitor && typeof w.Capacitor.isNativePlatform === 'function' && w.Capacitor.isNativePlatform());
+      var isPwa = !isNative && (w.matchMedia('(display-mode: standalone)').matches || w.navigator.standalone === true);
+      var appPlatform = isNative ? 'android_apk' : (isPwa ? 'pwa' : 'web');
+      var ua = navigator.userAgent || '';
+      var deviceOs = /android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'desktop');
+      var virtualUrl = w.location.href;
+      if (isNative) {
+        virtualUrl = 'https://blob.samseen.dev/?utm_source=android_apk&utm_medium=playstore_app';
+      } else if (isPwa && !w.location.search.includes('utm_source')) {
+        virtualUrl = 'https://blob.samseen.dev/?utm_source=pwa&utm_medium=standalone';
+      }
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({
+        app_platform: appPlatform,
+        device_os: deviceOs,
+        virtual_location: virtualUrl,
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var gtm = d.createElement('script');
       gtm.async = true;
       gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MF7CCGCT';
-      document.head.appendChild(gtm);
-    }
+      d.head.appendChild(gtm);
+    })(window, document);
   </script>
 </head>
 <body>

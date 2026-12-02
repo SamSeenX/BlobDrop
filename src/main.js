@@ -1,4 +1,5 @@
 import { initErrorBoundary } from './core/errorBoundary.js';
+import { initAnalytics } from './core/analytics.js';
 import { storage } from './core/storage.js';
 import { Renderer } from './game/renderer.js';
 import { Engine } from './game/engine.js';
@@ -19,6 +20,7 @@ import { audioManager } from './audio/sound.js';
 import { Capacitor } from '@capacitor/core';
 
 initErrorBoundary();
+initAnalytics();
 storage.initPersistence();
 themeManager.init();
 initThemeToggle();
