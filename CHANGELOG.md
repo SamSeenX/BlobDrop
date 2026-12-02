@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [1.22.5] - 2026-12-02
 ### Fixed & Added
+- Collector Share Cards & Native Share: Added `src/ui/shareCard.js` to render theme-adaptive (Dark & Pastel) `720 x 1280` collector cards with full-width `2:3` live board snapshots (cleanly excluding trajectory and danger lines), dynamic rarity badges (`BRONZE` to `MYTHIC`), `SCORE`, `BEST RECORD`, `MAX BLOB`, and bottom-center watermark (`BLOBDROP: 4096 • blob.samseen.dev`). Wired to `4096`, `8192`, and Game Over modals using `@capacitor/share` + `@capacitor/filesystem` on native Android and Web Share / PNG download fallback on web.
+- Smart In-App Review Prompt: Added `src/core/reviewManager.js` (`@capacitor-community/in-app-review`) gated to native Android after at least 3 completed games, triggered only on positive moments (512+ milestone or New High Score >= 500) with a 14-day cooldown.
 - Direct GA4 Tracking (`G-VX59JGH21Q`): Replaced GTM container loading in `index.html` with direct `gtag.js` (`G-VX59JGH21Q`) across Android Play Store APK (`android_apk`), PWA (`pwa`), and Web (`web`), eliminating the native Capacitor block and zero-GTM-tag gap.
 - Behavioral & Channel Analytics: Added `src/core/analytics.js` to dispatch `app_platform`, `device_os`, virtual UTM `page_location` tags, and gameplay events (`app_session_start`, `game_start`, `game_over`, `milestone_unlocked`, `new_high_score`, `theme_toggle`, `play_banner_click`) directly via `gtag('event', ...)`.
 

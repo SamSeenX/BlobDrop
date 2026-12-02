@@ -1,10 +1,22 @@
 import { audioManager } from '../audio/sound.js';
 import { fireVictoryConfetti, stopVictoryConfetti } from './confetti.js';
 import { showModalAd, hideModalAd } from './promoManager.js';
+import { shareScoreCard } from './shareCard.js';
+import { maybeRequestReview } from '../core/reviewManager.js';
 
-export function renderMilestoneModal(ui, { currentTier, nextTier, isWin4096, isGodlike8192 }) {
+let activeSharePayload = null;
+let activeMilestoneVal = 0;
+
+export function renderMilestoneModal(ui, { currentTier, nextTier, score = 0, isWin4096, isGodlike8192 }) {
   const isVictory = isWin4096 || isGodlike8192;
   audioManager.play(isVictory ? 'victory' : 'milestone');
+  activeMilestoneVal = Number(currentTier?.name) || 0;
+  activeSharePayload = isVictory ? {
+    score,
+    bestScore: Math.max(ui.highScore || 0, score),
+    maxBlob: activeMilestoneVal,
+    trigger: isGodlike8192 ? '8192' : '4096'
+  } : null;
 
   const confettiCanvas = document.getElementById('confettiCanvas');
   const modalContent = ui.milestoneContent || document.getElementById('milestoneContent');
@@ -52,6 +64,12 @@ export function renderMilestoneModal(ui, { currentTier, nextTier, isWin4096, isG
     showModalAd(placeholder, isWin4096 ? 'slot-win-4096' : (isGodlike8192 ? 'slot-win-8192' : 'slot-milestone'));
   }
 
+  const shareBtn = document.getElementById('milestoneShareBtn');
+  if (shareBtn) {
+    shareBtn.classList.toggle('hidden', !isVictory);
+    shareBtn.onclick = () => activeSharePayload && shareScoreCard(activeSharePayload);
+  }
+
   if (isVictory) {
     modalContent?.classList.add('milestone-win-flare');
     requestAnimationFrame(() => fireVictoryConfetti(confettiCanvas));
@@ -68,4 +86,8 @@ export function cleanupMilestoneModal(ui) {
   stopVictoryConfetti(confettiCanvas);
   const placeholder = ui?.milestoneOverlay?.querySelector('.promo-placeholder');
   hideModalAd(placeholder);
+  if (activeMilestoneVal >= 512) {
+    maybeRequestReview();
+  }
+  activeMilestoneVal = 0;
 }

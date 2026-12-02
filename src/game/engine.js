@@ -101,7 +101,10 @@ export class Engine {
     this.dangerEl?.classList.remove('danger-active');
     clearSavedGameState();
     audioManager.play('gameover');
-    eventBus.emit('game:over', { score: this.score });
+    eventBus.emit('game:over', {
+      score: this.score,
+      highestTier: TIERS[this.highestTier]?.name || '2'
+    });
   }
 
   handleMerge(tierIndex, spawnX, spawnY) {
@@ -128,7 +131,13 @@ export class Engine {
     if (!m.isMilestone) return;
     this.pause();
     const nextTier = m.nextMilestoneIndex !== null ? TIERS[m.nextMilestoneIndex] : null;
-    eventBus.emit('milestone:unlocked', { currentTier: TIERS[m.currentTierIndex], nextTier, isWin4096: m.isWin4096, isGodlike8192: m.isGodlike8192 });
+    eventBus.emit('milestone:unlocked', {
+      currentTier: TIERS[m.currentTierIndex],
+      nextTier,
+      score: this.score,
+      isWin4096: m.isWin4096,
+      isGodlike8192: m.isGodlike8192
+    });
   }
 
   handleLaunch() {
