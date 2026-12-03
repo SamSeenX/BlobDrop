@@ -7,7 +7,6 @@ function spawnFlyOrb(targetEl, onArrive) {
 
   const startX = window.innerWidth / 2;
   const startY = window.innerHeight * 0.45;
-  const tRect = targetEl.getBoundingClientRect();
 
   const orb = document.createElement('div');
   orb.className = 'buster-fly-orb buster-fly-enter';
@@ -17,18 +16,22 @@ function spawnFlyOrb(targetEl, onArrive) {
   document.body.appendChild(orb);
 
   setTimeout(() => {
+    const dest = targetEl.getBoundingClientRect();
+    const dx = dest.left + dest.width / 2 - startX;
+    const dy = dest.top + dest.height / 2 - startY;
     orb.classList.remove('buster-fly-enter');
+    orb.style.transform = 'translate(0px, 0px) scale(1)';
+    orb.style.opacity = '1';
     orb.classList.add('buster-fly-move');
-    const dx = tRect.left + tRect.width / 2 - startX;
-    const dy = tRect.top + tRect.height / 2 - startY;
-    orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.32)`;
-    orb.style.opacity = '0.25';
-  }, 520);
+    void orb.offsetWidth;
+    orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
+    orb.style.opacity = '0.9';
+  }, 540);
 
   setTimeout(() => {
     orb.remove();
     onArrive?.();
-  }, 1100);
+  }, 1120);
 }
 
 export function initBusterUI() {
