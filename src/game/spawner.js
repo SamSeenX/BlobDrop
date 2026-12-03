@@ -1,4 +1,4 @@
-export const RAINBOW_SPAWN_CHANCE = 0.02; // 2% rare wildcard spawn rate
+export const RAINBOW_SPAWN_CHANCE = 0.005; // 0.5% ultra-rare wildcard spawn rate
 
 export function shouldSpawnRainbow(prevWasRainbow = false) {
   return !prevWasRainbow && Math.random() < RAINBOW_SPAWN_CHANCE;
