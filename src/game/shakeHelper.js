@@ -90,6 +90,7 @@ export function processPostMerge(engine, tierIndex, newTier, spawnX, spawnY, isM
   eventBus.emit('shake:charge', { charge: engine.shakeCharge, max: SHAKE_TARGET });
   recordStatMerge(TIERS[newTier]?.name || '2', engine.score);
   if (engine.comboMultiplier === 5 || isMilestone) {
-    eventBus.emit('buster:earned', { x: spawnX, y: spawnY, count: addBuster(1) });
+    const willShowModal = isMilestone || (engine.sessionStartBest > 0 && !engine.hasCelebratedBest && engine.score > engine.sessionStartBest);
+    eventBus.emit('buster:earned', { x: spawnX, y: spawnY, count: addBuster(1), deferred: willShowModal });
   }
 }

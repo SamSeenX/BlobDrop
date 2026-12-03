@@ -58,12 +58,28 @@ export function initBusterUI() {
     hint?.classList.toggle('hidden', !active);
   });
 
-  eventBus.on('buster:earned', ({ count }) => {
+  let pendingCount = null;
+  const playEarnedAnim = (count) => {
     spawnFlyOrb(btn, () => {
       syncCount(count);
       btn?.classList.add('buster-pop');
       setTimeout(() => btn?.classList.remove('buster-pop'), 380);
     });
+  };
+
+  eventBus.on('buster:earned', ({ count, deferred }) => {
+    if (deferred) {
+      pendingCount = count;
+      return;
+    }
+    playEarnedAnim(count);
+  });
+
+  eventBus.on('game:resume', () => {
+    if (pendingCount === null) return;
+    const count = pendingCount;
+    pendingCount = null;
+    setTimeout(() => playEarnedAnim(count), 220);
   });
 
   canvas?.addEventListener('pointerdown', (e) => {
