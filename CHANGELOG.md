@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 ### Added
-- Pie-Fill Board Shake Power-Up: Added `#shakeBtn` in `.status-bar` (`src/ui/statsModal.js`, `src/game/shakeHelper.js`, `src/styles/status.css`) that fills `1%` to `2%` per merge via a circular SVG pie wedge, with a first-time ready tooltip. When charged, tapping it jolts stuck blobs with real physics impulses, shakes the jar, plays a rumble sound, and resets to 0%.
+- Pie-Fill Board Shake Power-Up: Added `#shakeBtn` in `.status-bar` (`src/ui/statsModal.js`, `src/game/shakeHelper.js`, `src/styles/status.css`) that fills `2%` to `10%` per merge via a circular SVG pie wedge, with a first-time ready tooltip. When charged, tapping it jolts stuck blobs with real physics impulses, shakes the jar, plays a rumble sound, and resets to 0%.
 - Ascending Combo Pitch & Big-Merge Shake: Updated `src/audio/sound.js` so rapid chain merges climb an ascending musical scale, paired with a crisp micro-shake on `512+` merges.
 - Silent Daily Streak & Trophy Case Modal: Added `src/core/playerStats.js`, `src/ui/statsModal.js`, and `src/styles/statsModal.css` to track Daily Streak (shown as a non-intrusive `🔥` pill in the header with zero popups), Games Played, Total Merges, 4096 Wins, unlocked Milestones (`1024`–`8192`), and unlocked Card Rarities (`BRONZE`–`MYTHIC`) when tapping the Best score card.
 
