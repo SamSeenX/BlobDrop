@@ -52,9 +52,9 @@ export function initAnalytics() {
     trackEvent('game_over', { score: Number(score) || 0 });
   });
 
-  eventBus.on('milestone:unlocked', ({ tier, score } = {}) => {
+  eventBus.on('milestone:unlocked', ({ currentTier, tier, score } = {}) => {
     trackEvent('milestone_unlocked', {
-      tier: tier?.name || '',
+      tier: (currentTier || tier)?.name || '',
       score: Number(score) || 0
     });
   });
