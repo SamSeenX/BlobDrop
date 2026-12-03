@@ -1,4 +1,5 @@
 import { eventBus } from '../core/eventBus.js';
+import { storage } from '../core/storage.js';
 import { getPlayerStats } from '../core/playerStats.js';
 import { SVG_ICONS } from './svgIcons.js';
 
@@ -58,7 +59,9 @@ function renderStatsContent() {
     ['🔥 Streak', `${stats.streak}d`],
     ['🎮 Games', stats.gamesPlayed.toLocaleString()],
     ['⚡ Merges', stats.totalMerges.toLocaleString()],
-    ['👑 4096 Wins', stats.wins4096.toLocaleString()]
+    ['⭐ Best', storage.getHighScore().toLocaleString()],
+    ['🏆 4096 Wins', stats.wins4096.toLocaleString()],
+    ['👑 8192 Wins', stats.wins8192.toLocaleString()]
   ];
   grid.innerHTML = items.map(([lbl, val]) =>
     `<div class="stat-box"><div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div></div>`

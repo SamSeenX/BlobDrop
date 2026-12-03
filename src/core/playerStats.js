@@ -6,6 +6,7 @@ const DEFAULT_STATS = {
   gamesPlayed: 0,
   totalMerges: 0,
   wins4096: 0,
+  wins8192: 0,
   tiers: [],
   rarities: []
 };
@@ -67,6 +68,7 @@ export function recordStatMerge(tierName, score) {
     stats.tiers.push(tierName);
   }
   if (tierName === '4096') stats.wins4096 += 1;
+  if (tierName === '8192') stats.wins8192 += 1;
   const rarity = getRarityForScore(score);
   if (!stats.rarities.includes(rarity)) stats.rarities.push(rarity);
   saveStats(stats);
