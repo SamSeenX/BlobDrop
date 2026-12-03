@@ -10,7 +10,7 @@ import { updateParticles, FloatingScore } from './particle.js';
 import { getRandomSpawnTier, checkMilestone, checkDangerLimit, launchBallData } from './spawner.js';
 import { applyCanvasResize } from './layout.js';
 import { saveGameState, restoreGameState, clearSavedGameState } from './stateStorage.js';
-import { SHAKE_TARGET, applyBoardShake, triggerVisualShake } from './shakeHelper.js';
+import { SHAKE_TARGET, getShakeGain, applyBoardShake, triggerVisualShake } from './shakeHelper.js';
 import { touchDailyStreak, recordStatMerge, recordStatGameOver } from '../core/playerStats.js';
 
 export class Engine {
@@ -133,7 +133,7 @@ export class Engine {
     const newTier = tierIndex + 1;
     if (newTier > this.highestTier) this.highestTier = newTier;
     if (newTier >= 8) triggerVisualShake(this.wrapper, true);
-    this.shakeCharge = Math.min(SHAKE_TARGET, this.shakeCharge + 1);
+    this.shakeCharge = Math.min(SHAKE_TARGET, this.shakeCharge + getShakeGain(tierIndex));
     eventBus.emit('shake:charge', { charge: this.shakeCharge, max: SHAKE_TARGET });
     recordStatMerge(TIERS[newTier]?.name || '2', this.score);
     saveGameState(this);

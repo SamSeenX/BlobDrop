@@ -109,7 +109,7 @@ export function initStatsAndShakeUI() {
     const ready = charge >= max;
     shakeBtn.disabled = !ready;
     shakeBtn.classList.toggle('shake-ready', ready);
-    shakeBtn.title = ready ? 'Shake Board!' : `Shake charging (${charge}/${max} merges)`;
+    shakeBtn.title = ready ? 'Shake Board!' : `Shake charging (${pct}%)`;
     if (ready && !shownShakeHint && shakeTip) {
       shownShakeHint = true;
       shakeTip.classList.remove('hidden');
