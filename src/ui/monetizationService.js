@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
 export const PROD_NATIVE_ID = 'ca-app-pub-1715219312791477/8133978489';
+const SHARED_MODAL_SLOT = 'slot-modal';
 
 class MonetizationService {
   constructor() {
@@ -10,6 +11,7 @@ class MonetizationService {
     this.admob = null;
     this.activeSlots = new Map();
     this.slotListeners = new Map();
+    this.slotFailed = false;
   }
 
   async init() {
@@ -63,12 +65,13 @@ class MonetizationService {
     }
   }
 
-  async attachWithRetry(slotKey, element, onFinalFail, maxRetries = 3) {
+  async attachWithRetry(_slotKey, element, onFinalFail, maxRetries = 3) {
     if (!this.initialized || !element) {
       onFinalFail?.();
       return false;
     }
 
+    const slotKey = SHARED_MODAL_SLOT;
     try {
       const feed = await this.getOrCreateFeed('modal-feed');
       if (!feed) {
@@ -76,7 +79,7 @@ class MonetizationService {
         return false;
       }
 
-      this.detachSlot(element);
+      await this.detachAll();
       let attempts = 0;
       let settled = false;
 
@@ -90,12 +93,14 @@ class MonetizationService {
                 await feed.reload(slotKey);
               } catch {
                 settled = true;
+                this.slotFailed = true;
                 onFinalFail?.();
               }
             }
           }, attempts * 900);
         } else {
           settled = true;
+          this.slotFailed = true;
           onFinalFail?.();
         }
       });
@@ -103,17 +108,27 @@ class MonetizationService {
       const loadHandle = await feed.addListener(this.NativeAdPluginEvents.Loaded, (data) => {
         if (data?.slotKey === slotKey) {
           settled = true;
+          this.slotFailed = false;
         }
       });
 
       this.slotListeners.set(element, [failHandle, loadHandle]);
       feed.attach(slotKey, element);
       this.activeSlots.set(element, slotKey);
+      if (this.slotFailed) {
+        this.slotFailed = false;
+        feed.reload(slotKey).catch(() => {});
+      }
       return true;
     } catch {
       onFinalFail?.();
       return false;
     }
+  }
+
+  async detachAll() {
+    const activeElements = [...this.activeSlots.keys()];
+    await Promise.all(activeElements.map((el) => this.detachSlot(el)));
   }
 
   async detachSlot(element) {
