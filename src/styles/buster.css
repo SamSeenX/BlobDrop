@@ -54,16 +54,57 @@
 
 .buster-fly-orb {
   position: fixed;
-  width: 36px;
-  height: 36px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f43f5e, #fb923c);
+  background: radial-gradient(circle at 35% 30%, #fb7185, #e11d48 65%, #9f1239);
+  border: 3px solid #fde047;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
   pointer-events: none;
-  box-shadow: 0 0 18px rgba(244, 63, 94, 0.8);
-  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.54s ease;
+  box-shadow: 0 0 32px rgba(244, 63, 94, 0.85), 0 0 18px rgba(253, 224, 71, 0.65);
+}
+
+.buster-fly-orb svg {
+  width: 40px;
+  height: 40px;
+}
+
+.buster-fly-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fde047;
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.buster-fly-enter {
+  animation: buster-pop-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.buster-fly-move {
+  transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.56s ease;
+}
+
+.buster-fly-move .buster-fly-label {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+@keyframes buster-pop-in {
+  0% { transform: scale(0.25); opacity: 0; }
+  65% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }

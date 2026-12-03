@@ -2,33 +2,33 @@ import { eventBus } from '../core/eventBus.js';
 import { getBusterCount } from '../core/playerStats.js';
 import { SVG_ICONS } from './svgIcons.js';
 
-function spawnFlyOrb(canvasX, canvasY, targetEl, onArrive) {
-  const canvas = document.getElementById('gameCanvas');
-  if (!canvas || !targetEl) return onArrive?.();
+function spawnFlyOrb(targetEl, onArrive) {
+  if (!targetEl) return onArrive?.();
 
-  const cRect = canvas.getBoundingClientRect();
+  const startX = window.innerWidth / 2;
+  const startY = window.innerHeight * 0.45;
   const tRect = targetEl.getBoundingClientRect();
-  const startX = cRect.left + (canvasX / (canvas.width / (window.devicePixelRatio || 1))) * cRect.width;
-  const startY = cRect.top + (canvasY / (canvas.height / (window.devicePixelRatio || 1))) * cRect.height;
 
   const orb = document.createElement('div');
-  orb.className = 'buster-fly-orb';
-  orb.innerHTML = SVG_ICONS.buster;
-  orb.style.left = `${startX - 18}px`;
-  orb.style.top = `${startY - 18}px`;
+  orb.className = 'buster-fly-orb buster-fly-enter';
+  orb.innerHTML = `${SVG_ICONS.buster}<span class="buster-fly-label">+1 BUSTER!</span>`;
+  orb.style.left = `${startX - 42}px`;
+  orb.style.top = `${startY - 42}px`;
   document.body.appendChild(orb);
 
-  requestAnimationFrame(() => {
+  setTimeout(() => {
+    orb.classList.remove('buster-fly-enter');
+    orb.classList.add('buster-fly-move');
     const dx = tRect.left + tRect.width / 2 - startX;
     const dy = tRect.top + tRect.height / 2 - startY;
-    orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.55)`;
+    orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.32)`;
     orb.style.opacity = '0.25';
-  });
+  }, 520);
 
   setTimeout(() => {
     orb.remove();
     onArrive?.();
-  }, 560);
+  }, 1100);
 }
 
 export function initBusterUI() {
@@ -58,11 +58,11 @@ export function initBusterUI() {
     hint?.classList.toggle('hidden', !active);
   });
 
-  eventBus.on('buster:earned', ({ x, y, count }) => {
-    spawnFlyOrb(x, y, btn, () => {
+  eventBus.on('buster:earned', ({ count }) => {
+    spawnFlyOrb(btn, () => {
       syncCount(count);
       btn?.classList.add('buster-pop');
-      setTimeout(() => btn?.classList.remove('buster-pop'), 350);
+      setTimeout(() => btn?.classList.remove('buster-pop'), 380);
     });
   });
 
