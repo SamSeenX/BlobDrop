@@ -23,7 +23,6 @@ export class Engine {
       spawnProgress: 1, dangerTimer: 0, isMuzzleBlocked: false, sessionStartBest: storage.getHighScore(),
       hasCelebratedBest: false, pendingModalTimer: null, shakeCharge: 0, isBusterMode: false
     });
-
     this.dangerEl = document.getElementById('dangerLine');
     this.input = new InputHandler({ canvas: this.canvas, onAim: (x, y) => this.handleAim(x, y), onDrop: () => this.handleLaunch() });
     const bus = {
@@ -176,7 +175,6 @@ export class Engine {
     }
     if (this.spawnProgress < 1) this.spawnProgress = Math.min(1, this.spawnProgress + 0.065);
     updateParticles(this.particles);
-
     for (let i = 0; i < this.balls.length; i++) this.balls[i].update(this.width, this.height);
     this.balls = resolveCollisions({
       balls: this.balls, particles: this.particles, width: this.width, height: this.height,
