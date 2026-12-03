@@ -66,12 +66,19 @@ export function initStatsAndShakeUI() {
   const statsBtn = document.getElementById('statsBtn');
   const closeBtn = document.getElementById('statsCloseBtn');
   const shakeBtn = document.getElementById('shakeBtn');
+  const shakeTip = document.getElementById('shakeTooltip');
+  let shownShakeHint = false;
+  let tipTimer = null;
 
   updateStreakBadge();
   eventBus.on('game:started', updateStreakBadge);
 
   shakeBtn?.addEventListener('click', () => {
-    if (!shakeBtn.disabled) eventBus.emit('game:shake');
+    if (!shakeBtn.disabled) {
+      shakeTip?.classList.add('hidden');
+      clearTimeout(tipTimer);
+      eventBus.emit('game:shake');
+    }
   });
 
   eventBus.on('shake:charge', ({ charge, max }) => {
@@ -83,6 +90,12 @@ export function initStatsAndShakeUI() {
     shakeBtn.disabled = !ready;
     shakeBtn.classList.toggle('shake-ready', ready);
     shakeBtn.title = ready ? 'Shake Board!' : `Shake charging (${charge}/${max} merges)`;
+    if (ready && !shownShakeHint && shakeTip) {
+      shownShakeHint = true;
+      shakeTip.classList.remove('hidden');
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => shakeTip.classList.add('hidden'), 5000);
+    }
   });
 
   const openStats = () => {
