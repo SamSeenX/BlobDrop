@@ -2,8 +2,22 @@ import { eventBus } from '../core/eventBus.js';
 import { getPlayerStats } from '../core/playerStats.js';
 import { SVG_ICONS } from './svgIcons.js';
 
-const ALL_TIERS = ['1024', '2048', '4096', '8192'];
-const ALL_RARITIES = ['BRONZE', 'SILVER', 'GOLD', 'RUBY', 'DIAMOND', 'LEGENDARY', 'MYTHIC'];
+const TIER_CHIPS = [
+  ['1024', '#f59e0b', '#b45309'],
+  ['2048', '#10b981', '#047857'],
+  ['4096', '#06b6d4', '#0e7490'],
+  ['8192', '#d946ef', '#a21caf']
+];
+
+const RARITY_CHIPS = [
+  ['BRONZE', '#fed7aa', '#c2410c'],
+  ['SILVER', '#c7d2fe', '#4f46e5'],
+  ['GOLD', '#fde047', '#d97706'],
+  ['RUBY', '#fb7185', '#e11d48'],
+  ['DIAMOND', '#6ee7b7', '#059669'],
+  ['LEGENDARY', '#67e8f9', '#0891b2'],
+  ['MYTHIC', '#f0abfc', '#a21caf']
+];
 
 function mountActionIcons() {
   const map = {
@@ -50,13 +64,16 @@ function renderStatsContent() {
     `<div class="stat-box"><div class="stat-val">${val}</div><div class="stat-lbl">${lbl}</div></div>`
   ).join('');
 
-  tiersEl.innerHTML = ALL_TIERS.map((t) =>
-    `<span class="stat-chip ${stats.tiers.includes(t) ? 'unlocked' : ''}">${t}</span>`
-  ).join('');
+  const isPastel = document.documentElement.getAttribute('data-theme') === 'pastel';
+  const renderChips = (list, unlockedList) => list.map(([name, darkCol, lightCol]) => {
+    const unlocked = unlockedList.includes(name);
+    const col = isPastel ? lightCol : darkCol;
+    const style = unlocked ? `style="color:${col};border-color:${col};background:${col}22"` : '';
+    return `<span class="stat-chip ${unlocked ? 'unlocked' : ''}" ${style}>${name}</span>`;
+  }).join('');
 
-  raritiesEl.innerHTML = ALL_RARITIES.map((r) =>
-    `<span class="stat-chip ${stats.rarities.includes(r) ? 'unlocked' : ''}">${r}</span>`
-  ).join('');
+  tiersEl.innerHTML = renderChips(TIER_CHIPS, stats.tiers);
+  raritiesEl.innerHTML = renderChips(RARITY_CHIPS, stats.rarities);
 }
 
 export function initStatsAndShakeUI() {
