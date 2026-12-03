@@ -1,7 +1,7 @@
 import { audioManager } from '../audio/sound.js';
 import { hapticManager } from '../audio/haptics.js';
 
-export const SHAKE_TARGET = 20;
+export const SHAKE_TARGET = 10;
 
 export function triggerVisualShake(wrapper, micro = false) {
   if (!wrapper) return;
