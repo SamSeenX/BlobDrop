@@ -1,5 +1,6 @@
 import { TIERS } from '../config/tiers.js';
 import { spriteCache } from './spriteCache.js';
+import { drawRainbowOrb } from './rainbowDraw.js';
 
 export class Renderer {
   constructor(canvas, ctx) {
@@ -56,15 +57,15 @@ export class Renderer {
     this.ctx.restore();
   }
 
-  drawCannon({ originX, originY, currentTierIndex, isAiming, trajectory, spawnProgress = 1, scale = 1 }) {
-    const tier = TIERS[currentTierIndex];
+  drawCannon({ originX, originY, currentTierIndex, currentIsRainbow, isAiming, trajectory, spawnProgress = 1, scale = 1 }) {
+    const tier = TIERS[currentIsRainbow ? 2 : currentTierIndex];
     if (!tier) return;
 
     if (isAiming && trajectory) this.drawTrajectory(trajectory, tier);
 
     const radius = tier.radius * scale;
-    const sprite = spriteCache.getSprite(currentTierIndex, radius);
-    if (!sprite) return;
+    const sprite = currentIsRainbow ? null : spriteCache.getSprite(currentTierIndex, radius);
+    if (!currentIsRainbow && !sprite) return;
 
     let y = originY, scaleX = 1, scaleY = 1;
     if (spawnProgress < 1) {
@@ -84,15 +85,19 @@ export class Renderer {
     this.ctx.save();
     this.ctx.translate(originX, y);
     if (scaleX !== 1 || scaleY !== 1) this.ctx.scale(scaleX, scaleY);
-    this.ctx.drawImage(sprite.canvas, -sprite.offset, -sprite.offset);
+    if (currentIsRainbow) {
+      drawRainbowOrb(this.ctx, radius);
+    } else {
+      this.ctx.drawImage(sprite.canvas, -sprite.offset, -sprite.offset);
+    }
     this.ctx.restore();
   }
 
-  render({ width, height, dangerY = 75, scale = 1, balls, particles, isAiming, originX, originY, currentTierIndex, trajectory, spawnProgress, isPlaying }) {
+  render({ width, height, dangerY = 75, scale = 1, balls, particles, isAiming, originX, originY, currentTierIndex, currentIsRainbow, trajectory, spawnProgress, isPlaying }) {
     this.clear(width, height, dangerY);
 
     if (isPlaying) {
-      this.drawCannon({ originX, originY, currentTierIndex, isAiming, trajectory, spawnProgress, scale });
+      this.drawCannon({ originX, originY, currentTierIndex, currentIsRainbow, isAiming, trajectory, spawnProgress, scale });
     }
 
     const sortedBalls = balls.slice().sort((a, b) => b.tierIndex - a.tierIndex);

@@ -11,6 +11,7 @@ export const SVG_ICONS = {
   soundOn: `<svg ${attrs}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
   soundOff: `<svg ${attrs}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
   flame: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2c.5 4.2-3 6.2-3 10a4 4 0 0 0 8 0c0-2.5-1.5-4.3-2.3-5.8.2 2-1.1 3.3-2.2 3.3 1.4-2.1 1-5-.5-7.5zM8.5 14a3.5 3.5 0 0 0 7 0c0-1.1-.5-2-1-2.8 0 1-.6 1.8-1.5 1.8-.9 0-1.4-.9-1.1-2-1.8 1-3.4 2-3.4 3z"/></svg>`,
+  buster: `<svg ${attrs}><circle cx="11" cy="13" r="7"/><path d="M16 8l3-3M19 3l2 2M15 4v2M20 9h2"/></svg>`,
   shake: `<svg class="shake-pie-svg" viewBox="0 0 36 36" aria-hidden="true">
     <circle class="shake-pie-track" cx="18" cy="18" r="16"/>
     <circle id="shakePieArc" class="shake-pie-fill" cx="18" cy="18" r="8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>

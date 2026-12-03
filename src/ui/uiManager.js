@@ -98,12 +98,18 @@ export class UIManager {
       }
     });
 
-    eventBus.on('next:update', ({ nextTier }) => {
-      if (this.nextCircle && nextTier) {
-        this.nextCircle.style.backgroundColor = nextTier.color;
-        this.nextCircle.style.boxShadow = `0 0 10px ${nextTier.glow}`;
+    eventBus.on('next:update', ({ nextTier, isRainbow }) => {
+      if (this.nextCircle) {
+        this.nextCircle.classList.toggle('is-rainbow', Boolean(isRainbow));
+        if (!isRainbow && nextTier) {
+          this.nextCircle.style.backgroundColor = nextTier.color;
+          this.nextCircle.style.boxShadow = `0 0 10px ${nextTier.glow}`;
+        } else if (isRainbow) {
+          this.nextCircle.style.backgroundColor = '';
+          this.nextCircle.style.boxShadow = '0 0 12px rgba(244, 114, 182, 0.8)';
+        }
       }
-      if (this.nextName && nextTier) this.nextName.innerText = nextTier.name;
+      if (this.nextName) this.nextName.innerText = isRainbow ? '★' : (nextTier?.name || '2');
     });
 
     eventBus.on('combo:update', ({ multiplier }) => {

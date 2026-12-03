@@ -1,7 +1,7 @@
 .status-bar {
   width: 100%;
   max-width: 440px;
-  padding: 4px 16px;
+  padding: 4px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12,10 +12,10 @@
 .next-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: var(--bg-card);
   border: 1px solid var(--border-indigo);
-  padding: 6px 14px;
+  padding: 5px 10px;
   border-radius: var(--radius-full);
 }
 
@@ -42,14 +42,14 @@
 .status-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
   padding: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-indigo);

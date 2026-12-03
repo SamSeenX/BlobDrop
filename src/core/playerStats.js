@@ -7,6 +7,7 @@ const DEFAULT_STATS = {
   totalMerges: 0,
   wins4096: 0,
   wins8192: 0,
+  busters: 1,
   tiers: [],
   rarities: []
 };
@@ -80,4 +81,15 @@ export function recordStatGameOver(score) {
   const rarity = getRarityForScore(score);
   if (!stats.rarities.includes(rarity)) stats.rarities.push(rarity);
   saveStats(stats);
+}
+
+export function getBusterCount() {
+  return Math.max(0, getPlayerStats().busters ?? 1);
+}
+
+export function addBuster(delta = 1) {
+  const stats = getPlayerStats();
+  stats.busters = Math.max(0, (stats.busters ?? 1) + delta);
+  saveStats(stats);
+  return stats.busters;
 }

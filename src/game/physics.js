@@ -21,7 +21,12 @@ function detectMerges(balls, scale = 1) {
     for (let j = i + 1; j < n; j++) {
       const b2 = balls[j];
       if (b2.toRemove || b2.isMerging) continue;
-      if (b1.tierIndex !== b2.tierIndex || b1.tierIndex >= TIERS.length - 1) continue;
+      const isWildcard = b1.isRainbow !== b2.isRainbow;
+      if (b1.isRainbow && b2.isRainbow) continue;
+      if (!isWildcard && b1.tierIndex !== b2.tierIndex) continue;
+
+      const target = isWildcard ? (b1.isRainbow ? b2 : b1) : b1;
+      if (target.tierIndex >= TIERS.length - 1) continue;
 
       const contactDist = b1.radius + b2.radius + contactBuffer;
       const dx = b2.x - b1.x, dy = b2.y - b1.y;
@@ -32,15 +37,17 @@ function detectMerges(balls, scale = 1) {
         const isSeparated = !activeContacts.has(pairKey);
         activeContacts.add(pairKey);
 
-        const targetX = (b1.x + b2.x) / 2, targetY = (b1.y + b2.y) / 2;
+        const targetX = isWildcard ? target.x : (b1.x + b2.x) / 2;
+        const targetY = isWildcard ? target.y : (b1.y + b2.y) / 2;
         const sharedVx = ((b1.vx + b2.vx) * 0.5) * 0.85;
         const sharedVy = ((b1.vy + b2.vy) * 0.5) * 0.85;
         const speed = Math.max(1.8, Math.hypot(b2.vx - b1.vx, b2.vy - b1.vy));
         if (isSeparated) {
           audioManager.play('bounce', { speed, tierSum: b1.tierIndex + b2.tierIndex });
         }
-        b1.startMerge(targetX, targetY, b1.tierIndex + 1, true, sharedVx, sharedVy, b2);
-        b2.startMerge(targetX, targetY, b1.tierIndex + 1, false, sharedVx, sharedVy, b1);
+        const nextTier = target.tierIndex + 1;
+        b1.startMerge(targetX, targetY, nextTier, true, sharedVx, sharedVy, b2, target.tierIndex);
+        b2.startMerge(targetX, targetY, nextTier, false, sharedVx, sharedVy, b1, target.tierIndex);
         break;
       }
     }
@@ -165,7 +172,7 @@ export function resolveCollisions({ balls, particles, width, height, scale = 1, 
       for (let p = 0; p < 14; p++) particles.push(new Particle(spawnX, spawnY, color, ballScale));
 
       audioManager.play('merge');
-      if (onMerge) onMerge(b.tierIndex, spawnX, spawnY);
+      if (onMerge) onMerge(b.mergeSourceTier ?? b.tierIndex, spawnX, spawnY);
       newBalls.push(new Ball(spawnX, spawnY, nextTier, true, b.vx, b.vy, ballScale));
     }
   }

@@ -1,5 +1,10 @@
 import { audioManager } from '../audio/sound.js';
 import { hapticManager } from '../audio/haptics.js';
+import { TIERS } from '../config/tiers.js';
+import { Particle, Shockwave } from './particle.js';
+import { eventBus } from '../core/eventBus.js';
+import { getBusterCount, addBuster, recordStatMerge } from '../core/playerStats.js';
+import { saveGameState } from './stateStorage.js';
 
 export const SHAKE_TARGET = 100;
 
@@ -29,4 +34,62 @@ export function applyBoardShake(engine) {
   hapticManager.trigger('merge');
   triggerVisualShake(engine.wrapper, false);
   return true;
+}
+
+export function blastBallAt(engine, x, y) {
+  if (engine.gameState !== 'PLAYING') return false;
+  let targetIdx = -1;
+  for (let i = engine.balls.length - 1; i >= 0; i--) {
+    const b = engine.balls[i];
+    if (!b.toRemove && !b.isMerging && Math.hypot(b.x - x, b.y - y) <= b.radius * 1.2) {
+      targetIdx = i;
+      break;
+    }
+  }
+  if (targetIdx === -1) return false;
+  const hit = engine.balls[targetIdx];
+  const color = hit.isRainbow ? '#f472b6' : (TIERS[hit.tierIndex]?.color || '#fb7185');
+  engine.particles.push(new Shockwave(hit.x, hit.y, color, hit.radius * 2.2, engine.scale));
+  for (let p = 0; p < 22; p++) engine.particles.push(new Particle(hit.x, hit.y, color, engine.scale));
+  engine.balls.splice(targetIdx, 1);
+  engine.balls.forEach((b) => {
+    const d = Math.hypot(b.x - hit.x, b.y - hit.y) || 1;
+    if (d < hit.radius * 3.2) {
+      const push = 4.5 * engine.scale;
+      b.vx += ((b.x - hit.x) / d) * push;
+      b.vy += ((b.y - hit.y) / d) * push - 1.5 * engine.scale;
+    }
+  });
+  audioManager.play('shake');
+  hapticManager.trigger('merge');
+  triggerVisualShake(engine.wrapper, true);
+  return true;
+}
+
+export function toggleBusterMode(engine) {
+  if (engine.gameState !== 'PLAYING') return;
+  if (!engine.isBusterMode && getBusterCount() <= 0) return;
+  engine.isBusterMode = !engine.isBusterMode;
+  engine.isAiming = false;
+  engine.trajectory = null;
+  eventBus.emit('buster:mode', { active: engine.isBusterMode, count: getBusterCount() });
+}
+
+export function handleBusterTap(engine, x, y) {
+  if (!engine.isBusterMode) return;
+  const hit = blastBallAt(engine, x, y);
+  engine.isBusterMode = false;
+  const count = hit ? addBuster(-1) : getBusterCount();
+  if (hit) saveGameState(engine);
+  eventBus.emit('buster:mode', { active: false, count });
+}
+
+export function processPostMerge(engine, tierIndex, newTier, spawnX, spawnY, isMilestone) {
+  if (newTier >= 8) triggerVisualShake(engine.wrapper, true);
+  engine.shakeCharge = Math.min(SHAKE_TARGET, engine.shakeCharge + getShakeGain(tierIndex));
+  eventBus.emit('shake:charge', { charge: engine.shakeCharge, max: SHAKE_TARGET });
+  recordStatMerge(TIERS[newTier]?.name || '2', engine.score);
+  if (engine.comboMultiplier === 5 || isMilestone) {
+    eventBus.emit('buster:earned', { x: spawnX, y: spawnY, count: addBuster(1) });
+  }
 }
