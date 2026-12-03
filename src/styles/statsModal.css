@@ -1,0 +1,106 @@
+.stats-modal {
+  padding: 18px 18px 20px;
+  max-width: 324px;
+}
+
+.stats-badge {
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  margin: 0 auto 6px;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+}
+
+.stats-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fbbf24;
+  margin-bottom: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.stat-box {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #f8fafc;
+}
+
+.stat-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stats-section-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 4px 0 6px;
+}
+
+.stats-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.stat-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-dim);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  opacity: 0.45;
+}
+
+.stat-chip.unlocked {
+  opacity: 1;
+  background: rgba(56, 189, 248, 0.16);
+  color: #67e8f9;
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+[data-theme="pastel"] .stats-title {
+  color: #fbbf24;
+  -webkit-text-stroke: 1.25px #831843;
+  paint-order: stroke fill;
+}
+
+[data-theme="pastel"] .stat-box {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(244, 114, 182, 0.35);
+}
+
+[data-theme="pastel"] .stat-val {
+  color: var(--text-main);
+}
+
+[data-theme="pastel"] .stat-chip.unlocked {
+  background: rgba(244, 114, 182, 0.14);
+  color: #be185d;
+  border-color: rgba(244, 114, 182, 0.55);
+}

@@ -15,6 +15,7 @@ import { themeManager } from './core/themeManager.js';
 import { initThemeToggle } from './ui/themeToggle.js';
 import { initTipRotator } from './ui/tipRotator.js';
 import { initPauseModal } from './ui/pauseModal.js';
+import { initStatsAndShakeUI } from './ui/statsModal.js';
 import { initPromoSystem } from './ui/promoManager.js';
 import { audioManager } from './audio/sound.js';
 import { Capacitor } from '@capacitor/core';
@@ -26,6 +27,7 @@ themeManager.init();
 initThemeToggle();
 initTipRotator();
 initPauseModal();
+initStatsAndShakeUI();
 
 const unlockAudio = () => audioManager.initAudio();
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {

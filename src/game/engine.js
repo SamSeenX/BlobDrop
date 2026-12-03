@@ -10,6 +10,8 @@ import { updateParticles, FloatingScore } from './particle.js';
 import { getRandomSpawnTier, checkMilestone, checkDangerLimit, launchBallData } from './spawner.js';
 import { applyCanvasResize } from './layout.js';
 import { saveGameState, restoreGameState, clearSavedGameState } from './stateStorage.js';
+import { SHAKE_TARGET, applyBoardShake, triggerVisualShake } from './shakeHelper.js';
+import { touchDailyStreak, recordStatMerge, recordStatGameOver } from '../core/playerStats.js';
 
 export class Engine {
   constructor({ canvas, wrapper, renderer }) {
@@ -18,12 +20,16 @@ export class Engine {
       aimPos: { x: 180, y: 300 }, balls: [], particles: [], score: 0, gameState: 'START', isAiming: false,
       currentTierIndex: 0, nextTierIndex: 1, highestTier: 0, unlockedMilestones: new Set(), canDrop: true,
       comboMultiplier: 1, comboTimer: 0, trajectory: null, spawnProgress: 1, dangerTimer: 0, isMuzzleBlocked: false,
-      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null
+      sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null, shakeCharge: 0
     });
 
     this.dangerEl = document.getElementById('dangerLine');
     this.input = new InputHandler({ canvas: this.canvas, onAim: (x, y) => this.handleAim(x, y), onDrop: () => this.handleLaunch() });
-    const bus = { 'game:resume': () => this.resume(), 'game:pause:toggle': () => this.togglePause(), 'game:reset': () => this.handleReset(), 'game:reset:confirmed': () => this.start() };
+    const bus = {
+      'game:resume': () => this.resume(), 'game:pause:toggle': () => this.togglePause(),
+      'game:reset': () => this.handleReset(), 'game:reset:confirmed': () => this.start(),
+      'game:shake': () => { if (applyBoardShake(this)) eventBus.emit('shake:charge', { charge: 0, max: SHAKE_TARGET }); }
+    };
     Object.entries(bus).forEach(([ev, fn]) => eventBus.on(ev, fn));
     ['beforeunload', 'visibilitychange'].forEach(ev => window.addEventListener(ev, () => { if (!document.hidden && ev === 'visibilitychange') return; saveGameState(this); }));
     window.addEventListener('resize', () => this.resizeCanvas());
@@ -68,11 +74,7 @@ export class Engine {
   handleReset() {
     clearTimeout(this.pendingModalTimer);
     const wasPlaying = this.gameState === 'PLAYING';
-    if (wasPlaying) {
-      Object.assign(this, { gameState: 'PAUSED', isAiming: false, trajectory: null });
-      saveGameState(this);
-      eventBus.emit('game:paused');
-    }
+    if (wasPlaying) this.pause();
     eventBus.emit('confirm:reset:open', { wasPlaying });
   }
 
@@ -87,11 +89,13 @@ export class Engine {
       balls: [], particles: [], score: 0, highestTier: 0, comboMultiplier: 1, comboTimer: 0,
       dangerTimer: 0, isMuzzleBlocked: false, gameState: 'PLAYING', canDrop: true,
       currentTierIndex: getRandomSpawnTier(0), nextTierIndex: getRandomSpawnTier(0),
-      trajectory: null, isAiming: false, spawnProgress: 0.15,
+      trajectory: null, isAiming: false, spawnProgress: 0.15, shakeCharge: 0,
       sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null
     });
     this.unlockedMilestones.clear();
     this.dangerEl?.classList.remove('danger-active');
+    touchDailyStreak();
+    eventBus.emit('shake:charge', { charge: 0, max: SHAKE_TARGET });
     eventBus.emit('score:update', { score: 0 });
     eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex] });
     eventBus.emit('game:started');
@@ -103,11 +107,9 @@ export class Engine {
     this.gameState = 'GAMEOVER';
     this.dangerEl?.classList.remove('danger-active');
     clearSavedGameState();
+    recordStatGameOver(this.score);
     audioManager.play('gameover');
-    eventBus.emit('game:over', {
-      score: this.score,
-      highestTier: TIERS[this.highestTier]?.name || '2'
-    });
+    eventBus.emit('game:over', { score: this.score, highestTier: TIERS[this.highestTier]?.name || '2' });
   }
 
   scheduleModal(eventName, payload, delay = 180) {
@@ -130,6 +132,10 @@ export class Engine {
     eventBus.emit('combo:update', { multiplier: this.comboMultiplier });
     const newTier = tierIndex + 1;
     if (newTier > this.highestTier) this.highestTier = newTier;
+    if (newTier >= 8) triggerVisualShake(this.wrapper, true);
+    this.shakeCharge = Math.min(SHAKE_TARGET, this.shakeCharge + 1);
+    eventBus.emit('shake:charge', { charge: this.shakeCharge, max: SHAKE_TARGET });
+    recordStatMerge(TIERS[newTier]?.name || '2', this.score);
     saveGameState(this);
 
     if (this.sessionStartBest > 0 && !this.hasCelebratedBest && this.score > this.sessionStartBest) {
@@ -141,12 +147,7 @@ export class Engine {
     const m = checkMilestone(newTier, this.unlockedMilestones);
     if (!m.isMilestone) return;
     const nextTier = m.nextMilestoneIndex !== null ? TIERS[m.nextMilestoneIndex] : null;
-    this.scheduleModal('milestone:unlocked', {
-      currentTier: TIERS[m.currentTierIndex],
-      nextTier,
-      isWin4096: m.isWin4096,
-      isGodlike8192: m.isGodlike8192
-    });
+    this.scheduleModal('milestone:unlocked', { currentTier: TIERS[m.currentTierIndex], nextTier, isWin4096: m.isWin4096, isGodlike8192: m.isGodlike8192 });
   }
 
   handleLaunch() {

@@ -54,16 +54,17 @@
   <header class="game-header">
     <div class="title-wrap">
       <h1 class="display-font viral-badge">BLOBDROP: 4096</h1>
+      <span id="streakPill" class="streak-pill hidden" title="Daily Play Streak">🔥 <span id="streakCount">1</span></span>
     </div>
     <div class="scores-wrap">
       <div class="score-card">
         <div class="score-label">Score</div>
         <div id="scoreDisplay" class="score-value">0</div>
       </div>
-      <div class="score-card">
-        <div class="score-label">Best</div>
+      <button id="bestScoreCard" type="button" class="score-card score-card-btn" aria-label="View Player Stats and Trophies" title="View Stats & Trophies">
+        <div class="score-label">🏆 Best</div>
         <div id="bestDisplay" class="score-value best">0</div>
-      </div>
+      </button>
     </div>
   </header>
 
@@ -81,6 +82,9 @@
       </button>
       <button id="installPwaBtn" class="icon-btn install-pill hidden" aria-label="Install App" title="Install App">
         <span>📲</span>
+      </button>
+      <button id="shakeBtn" class="icon-btn shake-btn" disabled aria-label="Shake Board" title="Merge 20 blobs to charge Shake">
+        <span class="shake-inner">🫨</span>
       </button>
       <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game">
         <span>🔄</span>
@@ -248,6 +252,24 @@
           </div>
           <button id="resumeGameBtn" class="action-btn continue-btn">
             RESUME GAME ▶️
+          </button>
+        </div>
+      </div>
+
+      <!-- Player Stats & Trophy Case Modal Overlay -->
+      <div id="statsOverlay" class="game-overlay hidden opacity-0 pointer-events-none">
+        <div class="overlay-modal modal-card stats-modal">
+          <div class="overlay-icon-wrap stats-badge">
+            <span>🏆</span>
+          </div>
+          <h2 class="display-font stats-title">TROPHY CASE</h2>
+          <div id="statsGrid" class="stats-grid"></div>
+          <p class="stats-section-label">MILESTONES UNLOCKED</p>
+          <div id="statsTiers" class="stats-chips"></div>
+          <p class="stats-section-label">CARD RARITIES EARNED</p>
+          <div id="statsRarities" class="stats-chips"></div>
+          <button id="statsCloseBtn" class="action-btn continue-btn">
+            BACK TO GAME
           </button>
         </div>
       </div>

@@ -42,14 +42,14 @@
 .status-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .icon-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-indigo);
@@ -84,3 +84,62 @@
 .install-pill:hover {
   background: rgba(14, 165, 233, 0.25);
 }
+
+.shake-btn {
+  position: relative;
+  border: none;
+  background: conic-gradient(#38bdf8 var(--shake-pct, 0%), rgba(148, 163, 184, 0.25) 0);
+  opacity: 0.55;
+  cursor: not-allowed;
+  padding: 3px;
+}
+
+.shake-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.shake-btn.shake-ready {
+  opacity: 1;
+  cursor: pointer;
+  background: conic-gradient(#f472b6 0%, #fbbf24 50%, #38bdf8 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+  animation: shake-pulse 1.4s infinite ease-in-out;
+}
+
+@keyframes shake-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.streak-pill.hidden { display: none; }
+
+.score-card-btn {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s, border-color 0.2s;
+}
+
+.score-card-btn:hover { border-color: rgba(244, 114, 182, 0.7); }
+.score-card-btn:active { transform: scale(0.96); }
