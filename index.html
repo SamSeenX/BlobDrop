@@ -54,7 +54,7 @@
   <header class="game-header">
     <div class="title-wrap">
       <h1 class="display-font viral-badge">BLOBDROP: 4096</h1>
-      <span id="streakPill" class="streak-pill hidden" title="Daily Play Streak">🔥 <span id="streakCount">1</span></span>
+      <span id="streakPill" class="streak-pill hidden" title="Daily Play Streak"><span id="streakFlame"></span><span id="streakCount">1</span></span>
     </div>
     <div class="scores-wrap">
       <div class="score-card">
@@ -62,7 +62,7 @@
         <div id="scoreDisplay" class="score-value">0</div>
       </div>
       <button id="bestScoreCard" type="button" class="score-card score-card-btn" aria-label="View Player Stats and Trophies" title="View Stats & Trophies">
-        <div class="score-label">🏆 Best</div>
+        <div class="score-label">Best</div>
         <div id="bestDisplay" class="score-value best">0</div>
       </button>
     </div>
@@ -78,22 +78,17 @@
 
     <div class="status-actions">
       <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme (Pastel / Dark)">
-        <span id="themeIcon">🌙</span>
+        <span id="themeIcon" class="icon-slot"></span>
       </button>
-      <button id="installPwaBtn" class="icon-btn install-pill hidden" aria-label="Install App" title="Install App">
-        <span>📲</span>
-      </button>
-      <button id="shakeBtn" class="icon-btn shake-btn" disabled aria-label="Shake Board" title="Merge 10 blobs to charge Shake">
-        <span class="shake-inner">🫨</span>
-      </button>
-      <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game">
-        <span>🔄</span>
-      </button>
+      <button id="installPwaBtn" class="icon-btn install-pill hidden" aria-label="Install App" title="Install App"></button>
+      <button id="shakeBtn" class="icon-btn shake-btn" disabled aria-label="Shake Board" title="Merge 10 blobs to charge Shake"></button>
+      <button id="statsBtn" class="icon-btn" aria-label="View Stats and Trophies" title="Trophy Case & Stats"></button>
+      <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game"></button>
       <button id="pauseBtn" class="icon-btn" aria-label="Pause or Resume Game" title="Pause Game">
-        <span id="pauseIcon">⏸️</span>
+        <span id="pauseIcon" class="icon-slot"></span>
       </button>
       <button id="muteBtn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
-        <span id="muteIcon">🔊</span>
+        <span id="muteIcon" class="icon-slot"></span>
       </button>
     </div>
   </div>

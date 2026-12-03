@@ -6,6 +6,7 @@ import { renderHighScoreModal, cleanupHighScoreModal } from './highScoreModal.js
 import { showModalAd, hideModalAd } from './promoManager.js';
 import { shareScoreCard } from './shareCard.js';
 import { recordGameCompleted, maybeRequestReview } from '../core/reviewManager.js';
+import { SVG_ICONS } from './svgIcons.js';
 
 export class UIManager {
   constructor() {
@@ -122,11 +123,11 @@ export class UIManager {
     });
 
     eventBus.on('game:paused', () => {
-      if (this.pauseIcon) this.pauseIcon.innerText = '▶️';
+      if (this.pauseIcon) this.pauseIcon.innerHTML = SVG_ICONS.play;
     });
 
     eventBus.on('game:resumed', () => {
-      if (this.pauseIcon) this.pauseIcon.innerText = '⏸️';
+      if (this.pauseIcon) this.pauseIcon.innerHTML = SVG_ICONS.pause;
     });
 
     eventBus.on('milestone:unlocked', (data) => this.handleMilestoneUI(data));
@@ -164,7 +165,7 @@ export class UIManager {
 
   handleMilestoneUI(data) { renderMilestoneModal(this, data); }
   updateBestDisplay(score) { if (this.bestDisplay) this.bestDisplay.innerText = score; }
-  updateMuteUI(isEnabled) { if (this.muteIcon) this.muteIcon.innerText = isEnabled ? '🔊' : '🔇'; }
+  updateMuteUI(isEnabled) { if (this.muteIcon) this.muteIcon.innerHTML = isEnabled ? SVG_ICONS.soundOn : SVG_ICONS.soundOff; }
 
   bindStartAction(callback) {
     if (!this.actionBtn) return;

@@ -1,6 +1,7 @@
 import { themeManager } from '../core/themeManager.js';
 import { eventBus } from '../core/eventBus.js';
 import { audioManager } from '../audio/sound.js';
+import { SVG_ICONS } from './svgIcons.js';
 
 export function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggleBtn');
@@ -9,7 +10,7 @@ export function initThemeToggle() {
 
   const updateIcon = () => {
     if (iconSpan) {
-      iconSpan.innerText = themeManager.getThemeIcon();
+      iconSpan.innerHTML = themeManager.getTheme() === 'pastel' ? SVG_ICONS.moon : SVG_ICONS.sun;
     }
   };
 

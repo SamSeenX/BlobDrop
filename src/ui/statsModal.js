@@ -1,8 +1,24 @@
 import { eventBus } from '../core/eventBus.js';
 import { getPlayerStats } from '../core/playerStats.js';
+import { SVG_ICONS } from './svgIcons.js';
 
 const ALL_TIERS = ['1024', '2048', '4096', '8192'];
 const ALL_RARITIES = ['BRONZE', 'SILVER', 'GOLD', 'RUBY', 'DIAMOND', 'LEGENDARY', 'MYTHIC'];
+
+function mountActionIcons() {
+  const map = {
+    installPwaBtn: SVG_ICONS.download,
+    shakeBtn: SVG_ICONS.shake,
+    statsBtn: SVG_ICONS.trophy,
+    resetBtn: SVG_ICONS.restart,
+    pauseIcon: SVG_ICONS.pause,
+    streakFlame: SVG_ICONS.flame
+  };
+  Object.entries(map).forEach(([id, svg]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = svg;
+  });
+}
 
 function updateStreakBadge() {
   const pill = document.getElementById('streakPill');
@@ -44,8 +60,10 @@ function renderStatsContent() {
 }
 
 export function initStatsAndShakeUI() {
+  mountActionIcons();
   const overlay = document.getElementById('statsOverlay');
   const bestBtn = document.getElementById('bestScoreCard');
+  const statsBtn = document.getElementById('statsBtn');
   const closeBtn = document.getElementById('statsCloseBtn');
   const shakeBtn = document.getElementById('shakeBtn');
 
@@ -59,19 +77,23 @@ export function initStatsAndShakeUI() {
   eventBus.on('shake:charge', ({ charge, max }) => {
     if (!shakeBtn) return;
     const pct = Math.min(100, Math.round((charge / max) * 100));
-    shakeBtn.style.setProperty('--shake-pct', `${pct}%`);
+    const arc = document.getElementById('shakePieArc');
+    if (arc) arc.style.strokeDashoffset = String(100 - pct);
     const ready = charge >= max;
     shakeBtn.disabled = !ready;
     shakeBtn.classList.toggle('shake-ready', ready);
     shakeBtn.title = ready ? 'Shake Board!' : `Shake charging (${charge}/${max} merges)`;
   });
 
-  bestBtn?.addEventListener('click', () => {
+  const openStats = () => {
     if (!overlay) return;
     renderStatsContent();
     overlay.classList.remove('hidden');
     requestAnimationFrame(() => overlay.classList.remove('opacity-0', 'pointer-events-none'));
-  });
+  };
+
+  bestBtn?.addEventListener('click', openStats);
+  statsBtn?.addEventListener('click', openStats);
 
   closeBtn?.addEventListener('click', () => {
     if (!overlay) return;
