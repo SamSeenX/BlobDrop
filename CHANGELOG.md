@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.23.2] - 2026-12-04
+### Fixed
+- OS Color-Scheme Isolation & Pastel Polish: Added `color-scheme` locks in `index.html`, `src/styles/themePastel.css`, and `src/styles/themeDark.css` so device Dark/Light mode cannot override the selected app theme, plus Pastel Light Mode styling for `.stat-box`, `.shake-tooltip` (`src/styles/statsModal.css`), and `.buster-fly-label` (`src/styles/buster.css`).
+
 ## [1.23.1] - 2026-12-04
 ### Fixed
 - Themed iOS PWA Install Modal: Updated `src/ui/pwaPrompt.js`, `src/styles/modal.css`, and `src/styles/themePastel.css` so the iOS install guide matches both Pastel Light Mode and Dark Mode with `.action-btn` contrast and frosted step cards.
