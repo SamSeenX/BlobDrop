@@ -11,7 +11,7 @@ import { getRandomSpawnTier, shouldSpawnRainbow, checkMilestone, checkDangerLimi
 import { applyCanvasResize } from './layout.js';
 import { saveGameState, restoreGameState, clearSavedGameState } from './stateStorage.js';
 import { SHAKE_TARGET, applyBoardShake, toggleBusterMode, handleBusterTap, processPostMerge } from './shakeHelper.js';
-import { touchDailyStreak, recordStatGameOver, getBusterCount } from '../core/playerStats.js';
+import { touchDailyStreak, recordStatGameOver, resetBusters } from '../core/playerStats.js';
 
 export class Engine {
   constructor({ canvas, wrapper, renderer }) {
@@ -98,7 +98,7 @@ export class Engine {
     this.unlockedMilestones.clear();
     this.dangerEl?.classList.remove('danger-active');
     touchDailyStreak();
-    eventBus.emit('buster:mode', { active: false, count: getBusterCount() });
+    eventBus.emit('buster:mode', { active: false, count: resetBusters() });
     eventBus.emit('shake:charge', { charge: 0, max: SHAKE_TARGET });
     eventBus.emit('score:update', { score: 0 });
     eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex], isRainbow: this.nextIsRainbow });

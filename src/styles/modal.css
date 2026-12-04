@@ -144,3 +144,20 @@
 .pause-modal .continue-btn {
   margin-top: 8px;
 }
+
+.ios-install-overlay { position: fixed; z-index: 60; }
+.ios-install-card { max-width: 320px; text-align: center; }
+.ios-install-title { font-size: 1.35rem; font-weight: 900; color: #38bdf8; margin-bottom: 6px; }
+.ios-install-sub { font-size: 13px; color: var(--text-dim); margin: 0 0 14px; line-height: 1.4; }
+.ios-install-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; text-align: left; }
+.ios-install-step {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: var(--radius-md); background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(56, 189, 248, 0.25); font-size: 13px; color: var(--text-main); line-height: 1.35;
+}
+.ios-step-icon {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(56, 189, 248, 0.16); color: #38bdf8;
+}
+.ios-install-close { width: 100%; min-height: 48px; }
