@@ -136,3 +136,20 @@
 }
 
 .shake-tooltip.hidden { display: none; }
+
+[data-theme="pastel"] .stat-box {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(244, 114, 182, 0.35);
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.1);
+}
+
+[data-theme="pastel"] .shake-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: #be185d;
+  border-color: rgba(244, 114, 182, 0.65);
+  box-shadow: 0 6px 16px rgba(244, 114, 182, 0.25);
+}
+
+[data-theme="pastel"] .shake-tooltip::before {
+  border-bottom-color: rgba(244, 114, 182, 0.65);
+}

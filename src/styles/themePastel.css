@@ -1,5 +1,6 @@
 /* Cozy Pastel Anime Theme */
 [data-theme="pastel"] {
+  color-scheme: light;
   --bg-primary: #fff0f3;
   --bg-secondary: #fce7f3;
   --bg-card: rgba(255, 255, 255, 0.92);
