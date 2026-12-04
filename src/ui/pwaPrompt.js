@@ -1,3 +1,4 @@
+const IOS_INSTALL_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
 const IOS_SHARE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>`;
 const ADD_HOME_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>`;
 
@@ -17,19 +18,20 @@ function showIosInstallGuide() {
     modal.setAttribute('aria-modal', 'true');
     modal.innerHTML = `
       <div class="modal-card ios-install-card">
-        <div class="ios-install-title">Install BlobDrop</div>
-        <p class="ios-install-sub">Add to your iPhone Home Screen for full-screen offline play:</p>
+        <div class="overlay-icon-wrap pause-badge ios-install-badge">${IOS_INSTALL_SVG}</div>
+        <div class="pause-title ios-install-title">Install BlobDrop</div>
+        <p class="pause-desc ios-install-sub">Play full-screen offline right from your iPhone Home Screen.</p>
         <div class="ios-install-steps">
           <div class="ios-install-step">
             <span class="ios-step-icon">${IOS_SHARE_SVG}</span>
-            <span>1. Tap the <strong>Share</strong> button in your browser bar</span>
+            <span>1. Tap <strong>Share</strong> in Safari (or the <strong>≡</strong> menu)</span>
           </div>
           <div class="ios-install-step">
             <span class="ios-step-icon">${ADD_HOME_SVG}</span>
             <span>2. Scroll down and tap <strong>Add to Home Screen</strong></span>
           </div>
         </div>
-        <button type="button" class="primary-btn continue-btn ios-install-close">Got it</button>
+        <button type="button" class="action-btn ios-install-close">Got it</button>
       </div>
     `;
     modal.addEventListener('click', (e) => {
