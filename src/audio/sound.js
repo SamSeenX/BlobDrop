@@ -108,14 +108,26 @@ class AudioManager {
       osc.start(now);
       osc.stop(now + 0.12);
     } else if (type === 'merge') {
+      const elapsed = now - (this.lastMergeAt || 0);
+      this.comboStep = elapsed < 0.75 ? Math.min(8, (this.comboStep || 1) + 1) : 1;
+      this.lastMergeAt = now;
+      const pitch = Math.pow(1.09, this.comboStep - 1);
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(1350, now + 0.025);
-      osc.frequency.exponentialRampToValueAtTime(380, now + 0.075);
+      osc.frequency.setValueAtTime(420 * pitch, now);
+      osc.frequency.exponentialRampToValueAtTime(1350 * pitch, now + 0.025);
+      osc.frequency.exponentialRampToValueAtTime(380 * pitch, now + 0.075);
       gain.gain.setValueAtTime(0.32, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
       osc.start(now);
       osc.stop(now + 0.075);
+    } else if (type === 'shake') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.24);
+      gain.gain.setValueAtTime(0.35, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now);
+      osc.stop(now + 0.24);
     } else if (type === 'gameover') {
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(220, now);

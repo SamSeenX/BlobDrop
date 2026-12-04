@@ -1,17 +1,20 @@
 import { TIERS } from '../config/tiers.js';
 import { spriteCache } from './spriteCache.js';
 import { updateMergeAnimation } from './ballMerge.js';
+import { drawRainbowOrb } from './rainbowDraw.js';
 
 let nextBallId = 1;
 
 export class Ball {
-  constructor(x, y, tierIndex, isSpawning = false, initialVx = 0, initialVy = 0, scale = 1) {
+  constructor(x, y, tierIndex, isSpawning = false, initialVx = 0, initialVy = 0, scale = 1, isRainbow = false) {
     this.id = ++nextBallId;
     this.x = x;
     this.y = y;
-    this.tierIndex = tierIndex;
+    this.isRainbow = isRainbow;
+    this.tierIndex = isRainbow ? 2 : tierIndex;
+    this.mergeSourceTier = this.tierIndex;
     this.scale = scale;
-    const t = TIERS[tierIndex];
+    const t = TIERS[this.tierIndex];
     this.radius = t.radius * scale;
     this.mass = t.mass;
     this.vx = initialVx;
@@ -38,7 +41,7 @@ export class Ball {
     this.alpha = 1;
   }
 
-  startMerge(targetX, targetY, nextTier, isLeader, sharedVx = 0, sharedVy = 0, partner = null) {
+  startMerge(targetX, targetY, nextTier, isLeader, sharedVx = 0, sharedVy = 0, partner = null, sourceTier = this.tierIndex) {
     this.isMerging = true;
     this.isMergeLeader = isLeader;
     this.mergePartner = partner;
@@ -47,6 +50,7 @@ export class Ball {
     this.targetX = targetX;
     this.targetY = targetY;
     this.nextTier = nextTier;
+    this.mergeSourceTier = sourceTier;
     this.vx = sharedVx;
     this.vy = sharedVy;
     this.mergeFrame = 0;
@@ -110,14 +114,16 @@ export class Ball {
   }
 
   draw(ctx) {
-    const sprite = spriteCache.getSprite(this.tierIndex, this.radius);
-    if (!sprite) return;
-
     ctx.save();
     if (this.alpha < 1) ctx.globalAlpha = this.alpha;
     ctx.translate(this.x, this.y);
     ctx.scale(this.scaleX, this.scaleY);
-    ctx.drawImage(sprite.canvas, -sprite.offset, -sprite.offset);
+    if (this.isRainbow) {
+      drawRainbowOrb(ctx, this.radius);
+    } else {
+      const sprite = spriteCache.getSprite(this.tierIndex, this.radius);
+      if (sprite) ctx.drawImage(sprite.canvas, -sprite.offset, -sprite.offset);
+    }
     ctx.restore();
   }
 }

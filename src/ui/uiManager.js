@@ -6,6 +6,7 @@ import { renderHighScoreModal, cleanupHighScoreModal } from './highScoreModal.js
 import { showModalAd, hideModalAd } from './promoManager.js';
 import { shareScoreCard } from './shareCard.js';
 import { recordGameCompleted, maybeRequestReview } from '../core/reviewManager.js';
+import { SVG_ICONS } from './svgIcons.js';
 
 export class UIManager {
   constructor() {
@@ -97,12 +98,18 @@ export class UIManager {
       }
     });
 
-    eventBus.on('next:update', ({ nextTier }) => {
-      if (this.nextCircle && nextTier) {
-        this.nextCircle.style.backgroundColor = nextTier.color;
-        this.nextCircle.style.boxShadow = `0 0 10px ${nextTier.glow}`;
+    eventBus.on('next:update', ({ nextTier, isRainbow }) => {
+      if (this.nextCircle) {
+        this.nextCircle.classList.toggle('is-rainbow', Boolean(isRainbow));
+        if (!isRainbow && nextTier) {
+          this.nextCircle.style.backgroundColor = nextTier.color;
+          this.nextCircle.style.boxShadow = `0 0 10px ${nextTier.glow}`;
+        } else if (isRainbow) {
+          this.nextCircle.style.backgroundColor = '';
+          this.nextCircle.style.boxShadow = '0 0 12px rgba(244, 114, 182, 0.8)';
+        }
       }
-      if (this.nextName && nextTier) this.nextName.innerText = nextTier.name;
+      if (this.nextName) this.nextName.innerText = isRainbow ? '★' : (nextTier?.name || '2');
     });
 
     eventBus.on('combo:update', ({ multiplier }) => {
@@ -122,11 +129,11 @@ export class UIManager {
     });
 
     eventBus.on('game:paused', () => {
-      if (this.pauseIcon) this.pauseIcon.innerText = '▶️';
+      if (this.pauseIcon) this.pauseIcon.innerHTML = SVG_ICONS.play;
     });
 
     eventBus.on('game:resumed', () => {
-      if (this.pauseIcon) this.pauseIcon.innerText = '⏸️';
+      if (this.pauseIcon) this.pauseIcon.innerHTML = SVG_ICONS.pause;
     });
 
     eventBus.on('milestone:unlocked', (data) => this.handleMilestoneUI(data));
@@ -164,7 +171,7 @@ export class UIManager {
 
   handleMilestoneUI(data) { renderMilestoneModal(this, data); }
   updateBestDisplay(score) { if (this.bestDisplay) this.bestDisplay.innerText = score; }
-  updateMuteUI(isEnabled) { if (this.muteIcon) this.muteIcon.innerText = isEnabled ? '🔊' : '🔇'; }
+  updateMuteUI(isEnabled) { if (this.muteIcon) this.muteIcon.innerHTML = isEnabled ? SVG_ICONS.soundOn : SVG_ICONS.soundOff; }
 
   bindStartAction(callback) {
     if (!this.actionBtn) return;

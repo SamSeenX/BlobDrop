@@ -1,3 +1,9 @@
+export const RAINBOW_SPAWN_CHANCE = 0.005; // 0.5% ultra-rare wildcard spawn rate
+
+export function shouldSpawnRainbow(prevWasRainbow = false) {
+  return !prevWasRainbow && Math.random() < RAINBOW_SPAWN_CHANCE;
+}
+
 export function getMinSpawnTier(highestTier) {
   if (highestTier >= 11) return 4;
   if (highestTier >= 10) return 3;

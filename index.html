@@ -54,16 +54,17 @@
   <header class="game-header">
     <div class="title-wrap">
       <h1 class="display-font viral-badge">BLOBDROP: 4096</h1>
+      <span id="streakPill" class="streak-pill hidden" title="Daily Play Streak"><span id="streakFlame"></span><span id="streakCount">1</span></span>
     </div>
     <div class="scores-wrap">
       <div class="score-card">
         <div class="score-label">Score</div>
         <div id="scoreDisplay" class="score-value">0</div>
       </div>
-      <div class="score-card">
+      <button id="bestScoreCard" type="button" class="score-card score-card-btn" aria-label="View Player Stats and Trophies" title="View Stats & Trophies">
         <div class="score-label">Best</div>
         <div id="bestDisplay" class="score-value best">0</div>
-      </div>
+      </button>
     </div>
   </header>
 
@@ -77,19 +78,24 @@
 
     <div class="status-actions">
       <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme (Pastel / Dark)">
-        <span id="themeIcon">🌙</span>
+        <span id="themeIcon" class="icon-slot"></span>
       </button>
-      <button id="installPwaBtn" class="icon-btn install-pill hidden" aria-label="Install App" title="Install App">
-        <span>📲</span>
+      <button id="installPwaBtn" class="icon-btn install-pill hidden" aria-label="Install App" title="Install App"></button>
+      <div class="shake-btn-wrap">
+        <button id="shakeBtn" class="icon-btn shake-btn" disabled aria-label="Shake Board" title="Merge blobs to charge Shake"></button>
+        <div id="shakeTooltip" class="shake-tooltip hidden" role="status">Shake ready! Tap to unstick blobs</div>
+      </div>
+      <button id="busterBtn" class="icon-btn buster-btn" aria-label="Cluster Buster" title="Cluster Buster: Tap to blast any blob">
+        <span id="busterIcon" class="icon-slot"></span>
+        <span id="busterCount" class="buster-badge">1</span>
       </button>
-      <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game">
-        <span>🔄</span>
-      </button>
+      <button id="statsBtn" class="icon-btn" aria-label="View Stats and Trophies" title="Trophy Case & Stats"></button>
+      <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game"></button>
       <button id="pauseBtn" class="icon-btn" aria-label="Pause or Resume Game" title="Pause Game">
-        <span id="pauseIcon">⏸️</span>
+        <span id="pauseIcon" class="icon-slot"></span>
       </button>
       <button id="muteBtn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">
-        <span id="muteIcon">🔊</span>
+        <span id="muteIcon" class="icon-slot"></span>
       </button>
     </div>
   </div>
@@ -98,6 +104,7 @@
   <main class="game-main">
     <div id="canvasWrapper" class="canvas-wrapper">
       <div id="dangerLine" class="danger-line"></div>
+      <div id="busterTargetHint" class="buster-target-hint hidden">Tap any blob to blast!</div>
       <div id="comboBadge" class="combo-badge hidden pointer-events-none">🔥 COMBO x2</div>
       <canvas id="gameCanvas"></canvas>
 
@@ -248,6 +255,24 @@
           </div>
           <button id="resumeGameBtn" class="action-btn continue-btn">
             RESUME GAME ▶️
+          </button>
+        </div>
+      </div>
+
+      <!-- Player Stats & Trophy Case Modal Overlay -->
+      <div id="statsOverlay" class="game-overlay hidden opacity-0 pointer-events-none">
+        <div class="overlay-modal modal-card stats-modal">
+          <div class="overlay-icon-wrap stats-badge">
+            <span>🏆</span>
+          </div>
+          <h2 class="display-font stats-title">TROPHY CASE</h2>
+          <div id="statsGrid" class="stats-grid"></div>
+          <p class="stats-section-label">MILESTONES UNLOCKED</p>
+          <div id="statsTiers" class="stats-chips"></div>
+          <p class="stats-section-label">CARD RARITIES EARNED</p>
+          <div id="statsRarities" class="stats-chips"></div>
+          <button id="statsCloseBtn" class="action-btn continue-btn">
+            BACK TO GAME
           </button>
         </div>
       </div>
