@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.23.1] - 2026-12-04
+### Fixed
+- Themed iOS PWA Install Modal: Updated `src/ui/pwaPrompt.js`, `src/styles/modal.css`, and `src/styles/themePastel.css` so the iOS install guide matches both Pastel Light Mode and Dark Mode with `.action-btn` contrast and frosted step cards.
+
 ## [1.23.0] - 2026-12-04
 ### Added
 - Rainbow Wildcard Blob: Added `isRainbow` special balls (`src/game/rainbowDraw.js`, `src/game/physics.js`, `src/game/spawner.js`) at `8`-ball size with a spinning rainbow color wheel that merges with any blob (no tier cap) to double it (`0.5%` rare spawn rate).

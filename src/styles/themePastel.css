@@ -174,3 +174,14 @@
   background: rgba(255, 255, 255, 0.85);
   border: 1.5px dashed rgba(244, 114, 182, 0.45);
 }
+
+[data-theme="pastel"] .ios-install-step {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(244, 114, 182, 0.35);
+  color: #4a1d3e;
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.1);
+}
+[data-theme="pastel"] .ios-step-icon {
+  background: rgba(244, 114, 182, 0.16);
+  color: #db2777;
+}
