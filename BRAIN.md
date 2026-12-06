@@ -99,7 +99,20 @@ BlobDrop is a viral physics-based 4096 number-merge puzzle built with high perfo
   - Deterministic 60 FPS physics accumulator loop decoupled from display refresh rate.
   - Session state persistence in `localStorage`: active balls, positions, score, combos, and upcoming tiers survive browser reloads.
 - **Audio Synthesis (`src/audio/sound.js`)**:
-  - Real-time Web Audio API synthesis: sine drops, triangle merges, sawtooth gameover, and ascending 4-note celebratory fanfare for milestones.
+  - Real-time Web Audio API synthesis: sine drops, triangle merges, sawtooth gameover, ascending combo pitch scaling, and celebratory milestone fanfare.
+- **Power-Ups, Wildcard & Fly-Orb Feedback (`src/game/shakeHelper.js`, `src/game/spawner.js`, `src/game/rainbowDraw.js`, `src/ui/flyOrb.js`, `src/ui/busterUI.js`, `src/ui/statsModal.js`)**:
+  - Rainbow Wildcard (`RAINBOW_MIN_TIER = 5`, `RAINBOW_SPAWN_CHANCE = 0.01`): Unlocks once a `64` blob is created (`1%` rate, non-consecutive) and merges with any blob (zero tier cap) to double it.
+  - Halve-Tier Cluster Buster: Resets to `0` on each new game (`resetBusters()`), earned on `7x` combos or a `20%` chance on `1024+` milestones. Tapping a `4+` blob halves its tier (`÷2`) with a bounce (or pops `2`/Rainbow cleanly).
+  - Pie-Fill Board Shake: Fills `2%` to `10%` per merge on `#shakeBtn` (`SHAKE_TARGET = 100`) and applies upward/lateral impulses across settled blobs to clear jams.
+  - Shared Center-Screen Fly-Orb (`src/ui/flyOrb.js`): Animates `+1 BUSTER!`, `SHAKE READY!`, and `RAINBOW WILD!` from screen center into their HUD targets (with modal deferral via `game:resume`).
+- **Daily Streak, Stats, Analytics & Share Cards (`src/core/playerStats.js`, `src/ui/statsModal.js`, `src/ui/shareCard.js`, `src/core/analytics.js`, `src/core/reviewManager.js`)**:
+  - Silent daily play streak header pill (`🔥`) and Trophy Case modal (Games, Merges, Best, 4096/8192 Wins, unlocked Milestones, unlocked Card Rarities from Bronze to Mythic).
+  - Theme-adaptive `720 x 1280` collector Share Cards with live `2:3` board snapshot, direct GA4 event telemetry (`G-VX59JGH21Q`), and cooldown-gated In-App Review prompts.
+- **OS Color-Scheme Isolation & iOS PWA Install Guide (`index.html`, `src/styles/themePastel.css`, `src/styles/themeDark.css`, `src/ui/pwaPrompt.js`)**:
+  - Sets explicit `color-scheme: light` on `[data-theme="pastel"]` and `color-scheme: dark` on `[data-theme="dark"]` (plus `<meta name="color-scheme" content="light dark">`) so device Dark/Light mode never overrides or inverts the selected app theme.
+  - Shows `#installPwaBtn` on iOS web browsers (excluding standalone and Capacitor native) to open a themed 2-step Share -> Add to Home Screen guide modal without affecting Android/Desktop `beforeinstallprompt`.
+- **Shared AdMob Slot Recovery (`src/ui/monetizationService.js`, `src/ui/promoManager.js`, `src/ui/uiManager.js`)**:
+  - Unifies modal native ads under `SHARED_MODAL_SLOT` (`'slot-modal'`) across modals, clears stale HTML before native attach, immediately tracks `slotFailed` / reloads stuck `'failed'` slots, applies a `220ms` Game Over settle delay, and falls back to house promos via a `3.2s` watchdog.
 
 ## Technical Decisions
 - **No Tailwind / No React**: Pure Vanilla ES modules and modern semantic CSS variables to guarantee lightweight execution, fast loading, and zero runtime overhead.

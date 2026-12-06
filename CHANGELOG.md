@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 - Shake Ready & Rainbow Wild Popups: Extracted `spawnFlyOrb` into `src/ui/flyOrb.js` so **SHAKE READY!** flies into `#shakeBtn` when charged and **RAINBOW WILD!** flies into `#nextPreviewCircle` when spawned (`src/ui/statsModal.js`, `src/ui/busterUI.js`).
 - Rebalanced Power-Ups & Rainbow Drops: Unlocked Rainbow Wildcards at `64` (`RAINBOW_MIN_TIER = 5`) with a `1%` spawn rate (`src/game/spawner.js`), and nerfed Cluster Buster (`src/game/shakeHelper.js`) to halve a tapped blob's tier (`÷2`) or pop a `2`/Rainbow cleanly.
 - Game Over & AdMob Fixes: Centered `#overlayContent` via `overlay-modal` and removed `FEATURED` labels in `index.html`; fixed AdMob stuck `'failed'` slot recovery + `3.2s` house-promo fallback watchdog (`src/ui/monetizationService.js`, `src/ui/promoManager.js`) and added a `220ms` Game Over ad settle delay (`src/ui/uiManager.js`).
-- Android Bundle Prep: Updated `android/app/build.gradle` to `versionName "1.23.3"` (`versionCode 3`).
+- Android Release Prep: Updated `android/app/build.gradle` to `versionName "1.23.3"` (`versionCode 4`, published to Google Play Closed Testing).
 
 ## [1.23.2] - 2026-12-04
 ### Fixed

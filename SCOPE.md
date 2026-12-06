@@ -18,12 +18,16 @@
 - [x] Chain combo score multiplier and high score tracking in `localStorage`.
 - [x] Safe-area inset handling and mobile touch ergonomics.
 - [x] Global error boundaries and persistent storage request.
+- [x] Dual themes (Cozy Pastel Anime Light & Cyberpunk Neon Dark) with OS `color-scheme` isolation.
+- [x] Tactile haptic feedback (`@capacitor/haptics` & `navigator.vibrate`).
+- [x] Power-ups & special blobs: Board Shake, Halve-Tier Cluster Buster, and Rainbow Wildcard with fly-orb notifications.
+- [x] Silent Daily Streak, Trophy Case stats modal, and theme-adaptive collector Share Cards.
+- [x] Capacitor Android Play Store wrapper with shared AdMob Native Ads + House Cross-Promo fallback, In-App Review, and GA4 telemetry.
+- [x] iOS PWA 2-step install guide modal alongside Android/Desktop `beforeinstallprompt`.
 
 ## Backlog / Future Enhancements
-- [ ] Haptic feedback support using `navigator.vibrate`.
 - [ ] 1-Click JSON high-score backup and restore modal.
 - [ ] Additional particle shockwave animations for 2048+ merges.
-- [ ] Custom themes (neon, pastel, synthwave).
 
 ## Out-of-Scope Boundaries
 - Backend authentication or external multiplayer servers.
