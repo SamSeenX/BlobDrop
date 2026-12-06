@@ -20,6 +20,7 @@ export function showModalAd(container, slotKey = 'modal-slot') {
   }
 
   // Native Android: 100% AdMob (0% House ads) with 3 retries, falling back to house ads
+  container.innerHTML = '';
   monetizationService.attachWithRetry(
     slotKey,
     container,

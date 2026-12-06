@@ -1,7 +1,8 @@
 import { audioManager } from '../audio/sound.js';
 import { hapticManager } from '../audio/haptics.js';
 import { TIERS } from '../config/tiers.js';
-import { Particle, Shockwave } from './particle.js';
+import { Ball } from './ball.js';
+import { Particle, Shockwave, FloatingScore } from './particle.js';
 import { eventBus } from '../core/eventBus.js';
 import { getBusterCount, addBuster, recordStatMerge } from '../core/playerStats.js';
 import { saveGameState } from './stateStorage.js';
@@ -51,7 +52,14 @@ export function blastBallAt(engine, x, y) {
   const color = hit.isRainbow ? '#f472b6' : (TIERS[hit.tierIndex]?.color || '#fb7185');
   engine.particles.push(new Shockwave(hit.x, hit.y, color, hit.radius * 2.2, engine.scale));
   for (let p = 0; p < 22; p++) engine.particles.push(new Particle(hit.x, hit.y, color, engine.scale));
-  engine.balls.splice(targetIdx, 1);
+  if (hit.isRainbow || hit.tierIndex <= 0) {
+    engine.balls.splice(targetIdx, 1);
+  } else {
+    const nextTier = hit.tierIndex - 1;
+    const halved = new Ball(hit.x, hit.y, nextTier, true, hit.vx * 0.5, -1.6 * engine.scale, engine.scale, false);
+    engine.balls[targetIdx] = halved;
+    engine.particles.push(new FloatingScore(hit.x, hit.y - 10 * engine.scale, '÷2', TIERS[nextTier].color, engine.scale));
+  }
   engine.balls.forEach((b) => {
     const d = Math.hypot(b.x - hit.x, b.y - hit.y) || 1;
     if (d < hit.radius * 3.2) {
@@ -86,11 +94,14 @@ export function handleBusterTap(engine, x, y) {
 
 export function processPostMerge(engine, tierIndex, newTier, spawnX, spawnY, isMilestone) {
   if (newTier >= 8) triggerVisualShake(engine.wrapper, true);
-  engine.shakeCharge = Math.min(SHAKE_TARGET, engine.shakeCharge + getShakeGain(tierIndex));
-  eventBus.emit('shake:charge', { charge: engine.shakeCharge, max: SHAKE_TARGET });
+  const prevCharge = engine.shakeCharge;
+  engine.shakeCharge = Math.min(SHAKE_TARGET, prevCharge + getShakeGain(tierIndex));
+  const justFilled = prevCharge < SHAKE_TARGET && engine.shakeCharge >= SHAKE_TARGET;
+  const willShowModal = isMilestone || (engine.sessionStartBest > 0 && !engine.hasCelebratedBest && engine.score > engine.sessionStartBest);
+  const hasBuster = engine.comboMultiplier === 7 || (isMilestone && Math.random() < 0.2);
+  eventBus.emit('shake:charge', { charge: engine.shakeCharge, max: SHAKE_TARGET, justFilled, deferred: willShowModal, hasBuster });
   recordStatMerge(TIERS[newTier]?.name || '2', engine.score);
-  if (engine.comboMultiplier === 7 || (isMilestone && Math.random() < 0.2)) {
-    const willShowModal = isMilestone || (engine.sessionStartBest > 0 && !engine.hasCelebratedBest && engine.score > engine.sessionStartBest);
+  if (hasBuster) {
     eventBus.emit('buster:earned', { x: spawnX, y: spawnY, count: addBuster(1), deferred: willShowModal });
   }
 }

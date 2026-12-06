@@ -82,9 +82,17 @@ class MonetizationService {
       await this.detachAll();
       let attempts = 0;
       let settled = false;
+      let watchdog = null;
+      const triggerFallback = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        if (this.activeSlots.has(element)) onFinalFail?.();
+      };
 
       const failHandle = await feed.addListener(this.NativeAdPluginEvents.FailedToLoad, async (err) => {
-        if (settled || err?.slotKey !== slotKey) return;
+        if (settled || (err?.slotKey && err.slotKey !== slotKey)) return;
+        this.slotFailed = true;
         attempts++;
         if (attempts < maxRetries) {
           setTimeout(async () => {
@@ -92,32 +100,37 @@ class MonetizationService {
               try {
                 await feed.reload(slotKey);
               } catch {
-                settled = true;
-                this.slotFailed = true;
-                onFinalFail?.();
+                triggerFallback();
               }
             }
-          }, attempts * 900);
+          }, attempts * 800);
         } else {
-          settled = true;
-          this.slotFailed = true;
-          onFinalFail?.();
+          triggerFallback();
         }
       });
 
       const loadHandle = await feed.addListener(this.NativeAdPluginEvents.Loaded, (data) => {
-        if (data?.slotKey === slotKey) {
+        if (!data?.slotKey || data.slotKey === slotKey) {
           settled = true;
           this.slotFailed = false;
+          clearTimeout(watchdog);
         }
       });
 
       this.slotListeners.set(element, [failHandle, loadHandle]);
       feed.attach(slotKey, element);
       this.activeSlots.set(element, slotKey);
-      if (this.slotFailed) {
+      const slotState = feed.slots?.get?.(slotKey)?.status;
+      if (this.slotFailed || slotState === 'failed') {
         this.slotFailed = false;
-        feed.reload(slotKey).catch(() => {});
+        setTimeout(() => {
+          if (!settled && this.activeSlots.has(element)) feed.reload(slotKey).catch(() => {});
+        }, 160);
+      }
+      if (slotState !== 'loaded') {
+        watchdog = setTimeout(() => {
+          if (feed.slots?.get?.(slotKey)?.status !== 'loaded') triggerFallback();
+        }, 3200);
       }
       return true;
     } catch {

@@ -91,7 +91,7 @@ export class Engine {
       balls: [], particles: [], score: 0, highestTier: 0, comboMultiplier: 1, comboTimer: 0,
       dangerTimer: 0, isMuzzleBlocked: false, gameState: 'PLAYING', canDrop: true,
       currentTierIndex: getRandomSpawnTier(0), nextTierIndex: getRandomSpawnTier(0),
-      currentIsRainbow: false, nextIsRainbow: shouldSpawnRainbow(false),
+      currentIsRainbow: false, nextIsRainbow: shouldSpawnRainbow(false, 0),
       trajectory: null, isAiming: false, spawnProgress: 0.15, shakeCharge: 0, isBusterMode: false,
       sessionStartBest: storage.getHighScore(), hasCelebratedBest: false, pendingModalTimer: null
     });
@@ -139,13 +139,11 @@ export class Engine {
     const m = checkMilestone(newTier, this.unlockedMilestones);
     processPostMerge(this, tierIndex, newTier, spawnX, spawnY, m.isMilestone);
     saveGameState(this);
-
     if (this.sessionStartBest > 0 && !this.hasCelebratedBest && this.score > this.sessionStartBest) {
       this.hasCelebratedBest = true;
       this.scheduleModal('highscore:unlocked', {});
       return;
     }
-
     if (!m.isMilestone) return;
     const nextTier = m.nextMilestoneIndex !== null ? TIERS[m.nextMilestoneIndex] : null;
     this.scheduleModal('milestone:unlocked', { currentTier: TIERS[m.currentTierIndex], nextTier, isWin4096: m.isWin4096, isGodlike8192: m.isGodlike8192 });
@@ -160,7 +158,8 @@ export class Engine {
     this.currentTierIndex = this.nextTierIndex;
     this.currentIsRainbow = this.nextIsRainbow;
     this.nextTierIndex = getRandomSpawnTier(this.highestTier);
-    this.nextIsRainbow = shouldSpawnRainbow(this.currentIsRainbow);
+    this.nextIsRainbow = shouldSpawnRainbow(this.currentIsRainbow, this.highestTier);
+    if (this.nextIsRainbow) eventBus.emit('rainbow:spawned');
     eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex], isRainbow: this.nextIsRainbow });
     Object.assign(this, { isAiming: false, trajectory: null, canDrop: false, spawnProgress: 0 });
     saveGameState(this);

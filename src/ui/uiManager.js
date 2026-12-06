@@ -139,6 +139,7 @@ export class UIManager {
     eventBus.on('milestone:unlocked', (data) => this.handleMilestoneUI(data));
 
     eventBus.on('game:started', () => {
+      clearTimeout(this.gameOverAdTimer);
       const placeholder = this.gameOverPromo?.querySelector('.promo-placeholder');
       if (placeholder) hideModalAd(placeholder);
       if (this.gameOverlay) {
@@ -162,8 +163,12 @@ export class UIManager {
         this.gameOverlay.classList.remove('hidden');
         requestAnimationFrame(() => {
           this.gameOverlay?.classList.remove('opacity-0', 'pointer-events-none');
-          const placeholder = this.gameOverPromo?.querySelector('.promo-placeholder');
-          if (placeholder) showModalAd(placeholder, 'slot-gameover');
+          clearTimeout(this.gameOverAdTimer);
+          this.gameOverAdTimer = setTimeout(() => {
+            if (!this.gameOverlay || this.gameOverlay.classList.contains('hidden')) return;
+            const placeholder = this.gameOverPromo?.querySelector('.promo-placeholder');
+            if (placeholder) showModalAd(placeholder, 'slot-gameover');
+          }, 220);
         });
       }
     });
