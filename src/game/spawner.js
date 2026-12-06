@@ -1,7 +1,8 @@
-export const RAINBOW_SPAWN_CHANCE = 0.005; // 0.5% ultra-rare wildcard spawn rate
+export const RAINBOW_SPAWN_CHANCE = 0.01; // 1% rare wildcard spawn rate (1 in 100 drops)
+export const RAINBOW_MIN_TIER = 5; // Gate until at least one 64 ball (index 5) has been created
 
-export function shouldSpawnRainbow(prevWasRainbow = false) {
-  return !prevWasRainbow && Math.random() < RAINBOW_SPAWN_CHANCE;
+export function shouldSpawnRainbow(prevWasRainbow = false, highestTier = 0) {
+  return highestTier >= RAINBOW_MIN_TIER && !prevWasRainbow && Math.random() < RAINBOW_SPAWN_CHANCE;
 }
 
 export function getMinSpawnTier(highestTier) {

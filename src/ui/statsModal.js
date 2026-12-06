@@ -2,6 +2,7 @@ import { eventBus } from '../core/eventBus.js';
 import { storage } from '../core/storage.js';
 import { getPlayerStats } from '../core/playerStats.js';
 import { SVG_ICONS } from './svgIcons.js';
+import { spawnFlyOrb } from './flyOrb.js';
 
 const TIER_CHIPS = [
   ['1024', '#f59e0b', '#b45309'],
@@ -87,21 +88,40 @@ export function initStatsAndShakeUI() {
   const closeBtn = document.getElementById('statsCloseBtn');
   const shakeBtn = document.getElementById('shakeBtn');
   const shakeTip = document.getElementById('shakeTooltip');
-  let shownShakeHint = false;
-  let tipTimer = null;
+  let pendingShakeFly = false;
+  let flyTimer = null;
 
   updateStreakBadge();
-  eventBus.on('game:started', updateStreakBadge);
+  eventBus.on('game:started', () => {
+    pendingShakeFly = false;
+    clearTimeout(flyTimer);
+    updateStreakBadge();
+  });
+
+  const playShakeReadyAnim = (delayMs = 0) => {
+    clearTimeout(flyTimer);
+    flyTimer = setTimeout(() => {
+      spawnFlyOrb({
+        targetEl: shakeBtn,
+        iconHtml: SVG_ICONS.shakeGlyph,
+        label: 'SHAKE READY!',
+        variantClass: 'fly-orb-shake',
+        onArrive: () => {
+          shakeBtn?.classList.add('buster-pop');
+          setTimeout(() => shakeBtn?.classList.remove('buster-pop'), 380);
+        }
+      });
+    }, delayMs);
+  };
 
   shakeBtn?.addEventListener('click', () => {
     if (!shakeBtn.disabled) {
       shakeTip?.classList.add('hidden');
-      clearTimeout(tipTimer);
       eventBus.emit('game:shake');
     }
   });
 
-  eventBus.on('shake:charge', ({ charge, max }) => {
+  eventBus.on('shake:charge', ({ charge, max, justFilled, deferred, hasBuster }) => {
     if (!shakeBtn) return;
     const pct = Math.min(100, Math.round((charge / max) * 100));
     const arc = document.getElementById('shakePieArc');
@@ -110,12 +130,16 @@ export function initStatsAndShakeUI() {
     shakeBtn.disabled = !ready;
     shakeBtn.classList.toggle('shake-ready', ready);
     shakeBtn.title = ready ? 'Shake Board!' : `Shake charging (${pct}%)`;
-    if (ready && !shownShakeHint && shakeTip) {
-      shownShakeHint = true;
-      shakeTip.classList.remove('hidden');
-      clearTimeout(tipTimer);
-      tipTimer = setTimeout(() => shakeTip.classList.add('hidden'), 5000);
+    if (ready && justFilled) {
+      if (deferred) pendingShakeFly = true;
+      else playShakeReadyAnim(hasBuster ? 620 : 0);
     }
+  });
+
+  eventBus.on('game:resume', () => {
+    if (!pendingShakeFly) return;
+    pendingShakeFly = false;
+    playShakeReadyAnim(420);
   });
 
   const openStats = () => {

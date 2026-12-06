@@ -86,9 +86,9 @@
         <button id="shakeBtn" class="icon-btn shake-btn" disabled aria-label="Shake Board" title="Merge blobs to charge Shake"></button>
         <div id="shakeTooltip" class="shake-tooltip hidden" role="status">Shake ready! Tap to unstick blobs</div>
       </div>
-      <button id="busterBtn" class="icon-btn buster-btn" aria-label="Cluster Buster" title="Cluster Buster: Tap to blast any blob">
+      <button id="busterBtn" class="icon-btn buster-btn" aria-label="Cluster Buster" title="Cluster Buster: Tap any blob to halve it">
         <span id="busterIcon" class="icon-slot"></span>
-        <span id="busterCount" class="buster-badge">1</span>
+        <span id="busterCount" class="buster-badge">0</span>
       </button>
       <button id="statsBtn" class="icon-btn" aria-label="View Stats and Trophies" title="Trophy Case & Stats"></button>
       <button id="resetBtn" class="icon-btn" aria-label="Restart Game" title="Restart Game"></button>
@@ -105,7 +105,7 @@
   <main class="game-main">
     <div id="canvasWrapper" class="canvas-wrapper">
       <div id="dangerLine" class="danger-line"></div>
-      <div id="busterTargetHint" class="buster-target-hint hidden">Tap any blob to blast!</div>
+      <div id="busterTargetHint" class="buster-target-hint hidden">Tap any blob to halve it!</div>
       <div id="comboBadge" class="combo-badge hidden pointer-events-none">🔥 COMBO x2</div>
       <canvas id="gameCanvas"></canvas>
 
@@ -128,7 +128,7 @@
 
       <!-- Game Over / Start Overlay -->
       <div id="gameOverlay" class="game-overlay">
-        <div id="overlayContent">
+        <div id="overlayContent" class="overlay-modal">
           <div class="overlay-icon-wrap viral-badge">
             <span id="overlayEmoji">🫧</span>
           </div>
@@ -137,7 +137,6 @@
             Drop matching numbers, watch them merge and stack. Don't let blobs reach the top!
           </p>
           <div id="gameOverPromo" class="promo-slot-wrap hidden">
-            <span class="promo-badge">FEATURED</span>
             <div class="promo-placeholder"></div>
           </div>
           <div id="overlayActions" class="overlay-actions">
@@ -173,10 +172,7 @@
             Next milestone: <span id="milestoneNext" class="milestone-next">2048</span>
           </p>
           <div class="promo-slot-wrap">
-            <span class="promo-badge">FEATURED</span>
-            <div class="promo-placeholder">
-              <span class="promo-text">Featured Games</span>
-            </div>
+            <div class="promo-placeholder"></div>
           </div>
           <button id="milestoneContinueBtn" class="action-btn continue-btn">
             CONTINUE
@@ -201,10 +197,7 @@
             <span id="highScoreModalValue" class="highscore-score-val">0</span>
           </div>
           <div class="promo-slot-wrap">
-            <span class="promo-badge">FEATURED</span>
-            <div id="highScorePromoPlaceholder" class="promo-placeholder">
-              <span class="promo-text">Featured Games</span>
-            </div>
+            <div id="highScorePromoPlaceholder" class="promo-placeholder"></div>
           </div>
           <button id="highScoreContinueBtn" class="action-btn continue-btn highscore-btn">
             KEEP GOING 🚀
@@ -226,7 +219,6 @@
             Your current score and board progress will be reset.
           </p>
           <div class="promo-slot-wrap">
-            <span class="promo-badge">FEATURED</span>
             <div id="resetPromoPlaceholder" class="promo-placeholder"></div>
           </div>
           <div class="confirm-actions">
@@ -251,7 +243,6 @@
             Take a breather! Your board and score are safely held.
           </p>
           <div class="promo-slot-wrap">
-            <span class="promo-badge">FEATURED</span>
             <div id="pausePromoPlaceholder" class="promo-placeholder"></div>
           </div>
           <button id="resumeGameBtn" class="action-btn continue-btn">

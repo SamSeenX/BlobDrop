@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.23.3] - 2026-12-06
+### Added & Changed
+- Shake Ready & Rainbow Wild Popups: Extracted `spawnFlyOrb` into `src/ui/flyOrb.js` so **SHAKE READY!** flies into `#shakeBtn` when charged and **RAINBOW WILD!** flies into `#nextPreviewCircle` when spawned (`src/ui/statsModal.js`, `src/ui/busterUI.js`).
+- Rebalanced Power-Ups & Rainbow Drops: Unlocked Rainbow Wildcards at `64` (`RAINBOW_MIN_TIER = 5`) with a `1%` spawn rate (`src/game/spawner.js`), and nerfed Cluster Buster (`src/game/shakeHelper.js`) to halve a tapped blob's tier (`÷2`) or pop a `2`/Rainbow cleanly.
+- Game Over & AdMob Fixes: Centered `#overlayContent` via `overlay-modal` and removed `FEATURED` labels in `index.html`; fixed AdMob stuck `'failed'` slot recovery + `3.2s` house-promo fallback watchdog (`src/ui/monetizationService.js`, `src/ui/promoManager.js`) and added a `220ms` Game Over ad settle delay (`src/ui/uiManager.js`).
+- Android Bundle Prep: Updated `android/app/build.gradle` to `versionName "1.23.3"` (`versionCode 3`).
+
 ## [1.23.2] - 2026-12-04
 ### Fixed
 - OS Color-Scheme Isolation & Pastel Polish: Added `color-scheme` locks in `index.html`, `src/styles/themePastel.css`, and `src/styles/themeDark.css` so device Dark/Light mode cannot override the selected app theme, plus Pastel Light Mode styling for `.stat-box`, `.shake-tooltip` (`src/styles/statsModal.css`), and `.buster-fly-label` (`src/styles/buster.css`).

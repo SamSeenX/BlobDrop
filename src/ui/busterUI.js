@@ -1,37 +1,12 @@
 import { eventBus } from '../core/eventBus.js';
 import { getBusterCount } from '../core/playerStats.js';
 import { SVG_ICONS } from './svgIcons.js';
+import { spawnFlyOrb } from './flyOrb.js';
 
-function spawnFlyOrb(targetEl, onArrive) {
-  if (!targetEl) return onArrive?.();
-
-  const startX = window.innerWidth / 2;
-  const startY = window.innerHeight * 0.45;
-
-  const orb = document.createElement('div');
-  orb.className = 'buster-fly-orb buster-fly-enter';
-  orb.innerHTML = `${SVG_ICONS.buster}<span class="buster-fly-label">+1 BUSTER!</span>`;
-  orb.style.left = `${startX - 42}px`;
-  orb.style.top = `${startY - 42}px`;
-  document.body.appendChild(orb);
-
-  setTimeout(() => {
-    const dest = targetEl.getBoundingClientRect();
-    const dx = dest.left + dest.width / 2 - startX;
-    const dy = dest.top + dest.height / 2 - startY;
-    orb.classList.remove('buster-fly-enter');
-    orb.style.transform = 'translate(0px, 0px) scale(1)';
-    orb.style.opacity = '1';
-    orb.classList.add('buster-fly-move');
-    void orb.offsetWidth;
-    orb.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
-    orb.style.opacity = '0.9';
-  }, 540);
-
-  setTimeout(() => {
-    orb.remove();
-    onArrive?.();
-  }, 1120);
+function pulseTarget(el) {
+  if (!el) return;
+  el.classList.add('buster-pop');
+  setTimeout(() => el.classList.remove('buster-pop'), 380);
 }
 
 export function initBusterUI() {
@@ -41,6 +16,7 @@ export function initBusterUI() {
   const wrapper = document.getElementById('canvasWrapper');
   const canvas = document.getElementById('gameCanvas');
   const hint = document.getElementById('busterTargetHint');
+  const nextCircle = document.getElementById('nextPreviewCircle');
 
   if (iconEl) iconEl.innerHTML = SVG_ICONS.buster;
 
@@ -63,10 +39,14 @@ export function initBusterUI() {
 
   let pendingCount = null;
   const playEarnedAnim = (count) => {
-    spawnFlyOrb(btn, () => {
-      syncCount(count);
-      btn?.classList.add('buster-pop');
-      setTimeout(() => btn?.classList.remove('buster-pop'), 380);
+    spawnFlyOrb({
+      targetEl: btn,
+      iconHtml: SVG_ICONS.buster,
+      label: '+1 BUSTER!',
+      onArrive: () => {
+        syncCount(count);
+        pulseTarget(btn);
+      }
     });
   };
 
@@ -76,6 +56,16 @@ export function initBusterUI() {
       return;
     }
     playEarnedAnim(count);
+  });
+
+  eventBus.on('rainbow:spawned', () => {
+    spawnFlyOrb({
+      targetEl: nextCircle,
+      iconHtml: SVG_ICONS.rainbow,
+      label: 'RAINBOW WILD!',
+      variantClass: 'fly-orb-rainbow',
+      onArrive: () => pulseTarget(nextCircle?.parentElement || nextCircle)
+    });
   });
 
   eventBus.on('game:resume', () => {
