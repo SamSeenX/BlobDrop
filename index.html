@@ -26,6 +26,14 @@
       var isNative = Boolean(w.Capacitor && typeof w.Capacitor.isNativePlatform === 'function' && w.Capacitor.isNativePlatform());
       var isPwa = !isNative && (w.matchMedia('(display-mode: standalone)').matches || w.navigator.standalone === true);
       var appPlatform = isNative ? 'android_apk' : (isPwa ? 'pwa' : 'web');
+      // Suffix the page title per platform so GA4 Realtime > Page title
+      // separates Web / installed PWA / Android app traffic. The static
+      // <title> above stays clean for SEO/no-JS; this runs before the
+      // GA config below, so the suffixed title is what gets recorded.
+      var platformSuffix = isNative ? 'App' : (isPwa ? 'PWA' : 'Web');
+      if (d.title && d.title.indexOf(' - ' + platformSuffix) === -1) {
+        d.title = d.title + ' - ' + platformSuffix;
+      }
       var ua = navigator.userAgent || '';
       var deviceOs = /android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'desktop');
       var virtualUrl = w.location.href;
@@ -38,6 +46,7 @@
       w.gtag = function(){w.dataLayer.push(arguments);};
       w.gtag('js', new Date());
       w.gtag('config', 'G-VX59JGH21Q', {
+        page_title: d.title,
         page_location: virtualUrl,
         app_platform: appPlatform,
         device_os: deviceOs
