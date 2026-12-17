@@ -1,6 +1,7 @@
 import { storage } from '../core/storage.js';
 import { Ball } from './ball.js';
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
+import { computeZoomScale } from './layout.js';
 import { eventBus } from '../core/eventBus.js';
 
 export function saveGameState(engine) {
@@ -32,21 +33,22 @@ export function restoreGameState(engine) {
   const saved = storage.getGameState();
   if (!saved || !saved.balls || saved.balls.length === 0) return false;
 
-  engine.balls = saved.balls.map(d =>
-    new Ball(d.x, d.y, d.tierIndex, false, d.vx || 0, d.vy || 0, engine.scale)
-  );
   engine.score = saved.score || 0;
   engine.comboMultiplier = saved.comboMultiplier || 1;
   engine.currentTierIndex = saved.currentTierIndex ?? 0;
   engine.nextTierIndex = saved.nextTierIndex ?? 1;
   engine.highestTier = saved.highestTier || 0;
+  engine.zoomScale = computeZoomScale(engine.highestTier);
+  engine.balls = saved.balls.map(d =>
+    new Ball(d.x, d.y, d.tierIndex, false, d.vx || 0, d.vy || 0, engine.scale, false, engine.ballScale)
+  );
   engine.unlockedMilestones = new Set(saved.unlockedMilestones || []);
   engine.gameState = 'PLAYING';
 
   eventBus.emit('score:update', { score: engine.score });
   eventBus.emit('next:update', {
-    currentTier: TIERS[engine.currentTierIndex],
-    nextTier: TIERS[engine.nextTierIndex]
+    currentTier: getTier(engine.currentTierIndex),
+    nextTier: getTier(engine.nextTierIndex)
   });
   eventBus.emit('game:started');
   return true;

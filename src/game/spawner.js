@@ -1,7 +1,8 @@
 export const RAINBOW_SPAWN_CHANCE = 0.01; // 1% rare wildcard spawn rate (1 in 100 drops)
 export const RAINBOW_MIN_TIER = 5; // Gate until at least one 64 ball (index 5) has been created
 
-export function shouldSpawnRainbow(prevWasRainbow = false, highestTier = 0) {
+export function shouldSpawnRainbow(prevWasRainbow = false, highestTier = 0, debugMode = false) {
+  if (debugMode) return Math.random() < 0.5;
   return highestTier >= RAINBOW_MIN_TIER && !prevWasRainbow && Math.random() < RAINBOW_SPAWN_CHANCE;
 }
 
@@ -24,7 +25,7 @@ export function checkMilestone(tierIndex, unlockedSet) {
     return {
       isMilestone: true,
       currentTierIndex: tierIndex,
-      nextMilestoneIndex: tierIndex < 12 ? tierIndex + 1 : null,
+      nextMilestoneIndex: tierIndex + 1,
       isWin4096: tierIndex === 11,
       isGodlike8192: tierIndex === 12
     };

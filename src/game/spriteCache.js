@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { drawAnimeBall } from './animeSprite.js';
 
 class SpriteCache {
@@ -11,7 +11,7 @@ class SpriteCache {
   }
 
   getSprite(tierIndex, radius = null) {
-    const tier = TIERS[tierIndex];
+    const tier = getTier(tierIndex);
     if (!tier) return null;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const isAnime = !isDark;
@@ -24,7 +24,7 @@ class SpriteCache {
   }
 
   generateSprite(tierIndex, r, key, isAnime = false) {
-    const tier = TIERS[tierIndex];
+    const tier = getTier(tierIndex);
     if (!tier) return null;
 
     const padding = Math.max(4, Math.round(r * 0.15));
@@ -66,7 +66,9 @@ class SpriteCache {
 
       // Clean tier number label
       ctx.fillStyle = '#07090e';
-      const fontSize = Math.max(9, Math.round(r * 0.46));
+      const digits = tier.name.length;
+      const labelRatio = digits >= 6 ? 0.32 : digits === 5 ? 0.37 : 0.46;
+      const fontSize = Math.max(9, Math.round(r * labelRatio));
       ctx.font = `900 ${fontSize}px 'Outfit', sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

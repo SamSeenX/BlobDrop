@@ -1,6 +1,6 @@
 import { audioManager } from '../audio/sound.js';
 import { hapticManager } from '../audio/haptics.js';
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { Ball } from './ball.js';
 import { Particle, Shockwave, FloatingScore } from './particle.js';
 import { eventBus } from '../core/eventBus.js';
@@ -49,16 +49,16 @@ export function blastBallAt(engine, x, y) {
   }
   if (targetIdx === -1) return false;
   const hit = engine.balls[targetIdx];
-  const color = hit.isRainbow ? '#f472b6' : (TIERS[hit.tierIndex]?.color || '#fb7185');
+  const color = hit.isRainbow ? '#f472b6' : (getTier(hit.tierIndex)?.color || '#fb7185');
   engine.particles.push(new Shockwave(hit.x, hit.y, color, hit.radius * 2.2, engine.scale));
   for (let p = 0; p < 22; p++) engine.particles.push(new Particle(hit.x, hit.y, color, engine.scale));
   if (hit.isRainbow || hit.tierIndex <= 0) {
     engine.balls.splice(targetIdx, 1);
   } else {
     const nextTier = hit.tierIndex - 1;
-    const halved = new Ball(hit.x, hit.y, nextTier, true, hit.vx * 0.5, -1.6 * engine.scale, engine.scale, false);
+    const halved = new Ball(hit.x, hit.y, nextTier, true, hit.vx * 0.5, -1.6 * engine.scale, engine.scale, false, engine.ballScale);
     engine.balls[targetIdx] = halved;
-    engine.particles.push(new FloatingScore(hit.x, hit.y - 10 * engine.scale, '÷2', TIERS[nextTier].color, engine.scale));
+    engine.particles.push(new FloatingScore(hit.x, hit.y - 10 * engine.scale, '÷2', getTier(nextTier).color, engine.scale));
   }
   engine.balls.forEach((b) => {
     const d = Math.hypot(b.x - hit.x, b.y - hit.y) || 1;
@@ -100,8 +100,15 @@ export function processPostMerge(engine, tierIndex, newTier, spawnX, spawnY, isM
   const willShowModal = isMilestone || (engine.sessionStartBest > 0 && !engine.hasCelebratedBest && engine.score > engine.sessionStartBest);
   const hasBuster = engine.comboMultiplier === 7 || (isMilestone && Math.random() < 0.2);
   eventBus.emit('shake:charge', { charge: engine.shakeCharge, max: SHAKE_TARGET, justFilled, deferred: willShowModal, hasBuster });
-  recordStatMerge(TIERS[newTier]?.name || '2', engine.score);
+  recordStatMerge(getTier(newTier)?.name || '2', engine.score);
   if (hasBuster) {
     eventBus.emit('buster:earned', { x: spawnX, y: spawnY, count: addBuster(1), deferred: willShowModal });
   }
+}
+
+export function toggleDebugRainbow(engine) {
+  engine.debugRainbowMode = !engine.debugRainbowMode;
+  const label = engine.debugRainbowMode ? 'DEBUG: 50% 🌈' : 'DEBUG: OFF';
+  const color = engine.debugRainbowMode ? '#f472b6' : '#94a3b8';
+  engine.particles.push(new FloatingScore(engine.originX, engine.originY + 34 * engine.scale, label, color, engine.scale));
 }

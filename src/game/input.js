@@ -1,8 +1,9 @@
 export class InputHandler {
-  constructor({ canvas, onAim, onDrop }) {
+  constructor({ canvas, onAim, onDrop, onDebugToggle }) {
     this.canvas = canvas;
     this.onAim = onAim;
     this.onDrop = onDrop;
+    this.onDebugToggle = onDebugToggle;
     this.isAiming = false;
     this.bind();
   }
@@ -39,5 +40,10 @@ export class InputHandler {
     this.canvas.addEventListener('pointerup', release);
     this.canvas.addEventListener('pointercancel', release);
     window.addEventListener('pointerup', release);
+    window.addEventListener('keydown', (e) => {
+      if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.code === 'KeyD') {
+        this.onDebugToggle?.();
+      }
+    });
   }
 }

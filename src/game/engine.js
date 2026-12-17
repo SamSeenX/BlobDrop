@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { Ball } from './ball.js';
 import { resolveCollisions, clearActiveContacts } from './physics.js';
 import { audioManager } from '../audio/sound.js';
@@ -8,23 +8,23 @@ import { InputHandler } from './input.js';
 import { calculateTrajectory } from './trajectory.js';
 import { updateParticles, FloatingScore } from './particle.js';
 import { getRandomSpawnTier, shouldSpawnRainbow, checkMilestone, checkDangerLimit, launchBallData } from './spawner.js';
-import { applyCanvasResize } from './layout.js';
+import { applyCanvasResize, syncZoomForTier } from './layout.js';
 import { saveGameState, restoreGameState, clearSavedGameState } from './stateStorage.js';
-import { SHAKE_TARGET, applyBoardShake, toggleBusterMode, handleBusterTap, processPostMerge } from './shakeHelper.js';
+import { SHAKE_TARGET, applyBoardShake, toggleBusterMode, handleBusterTap, processPostMerge, toggleDebugRainbow } from './shakeHelper.js';
 import { touchDailyStreak, recordStatGameOver, resetBusters } from '../core/playerStats.js';
 
 export class Engine {
   constructor({ canvas, wrapper, renderer }) {
     Object.assign(this, {
-      canvas, wrapper, renderer, width: 360, height: 540, scale: 1, dangerY: 45, originX: 180, originY: 38,
+      canvas, wrapper, renderer, width: 360, height: 540, scale: 1, zoomScale: 1, dangerY: 45, originX: 180, originY: 38,
       aimPos: { x: 180, y: 300 }, balls: [], particles: [], score: 0, gameState: 'START', isAiming: false,
       currentTierIndex: 0, nextTierIndex: 1, currentIsRainbow: false, nextIsRainbow: false, highestTier: 0,
       unlockedMilestones: new Set(), canDrop: true, comboMultiplier: 1, comboTimer: 0, trajectory: null,
       spawnProgress: 1, dangerTimer: 0, isMuzzleBlocked: false, sessionStartBest: storage.getHighScore(),
-      hasCelebratedBest: false, pendingModalTimer: null, shakeCharge: 0, isBusterMode: false
+      hasCelebratedBest: false, pendingModalTimer: null, shakeCharge: 0, isBusterMode: false, debugRainbowMode: false
     });
     this.dangerEl = document.getElementById('dangerLine');
-    this.input = new InputHandler({ canvas: this.canvas, onAim: (x, y) => this.handleAim(x, y), onDrop: () => this.handleLaunch() });
+    this.input = new InputHandler({ canvas: this.canvas, onAim: (x, y) => this.handleAim(x, y), onDrop: () => this.handleLaunch(), onDebugToggle: () => toggleDebugRainbow(this) });
     const bus = {
       'game:resume': () => this.resume(), 'game:pause:toggle': () => this.togglePause(),
       'game:reset': () => this.handleReset(), 'game:reset:confirmed': () => this.start(),
@@ -38,20 +38,20 @@ export class Engine {
     this.resizeCanvas();
   }
 
+  get ballScale() { return this.scale * this.zoomScale; }
+
   handleAim(x, y) {
     if (this.gameState !== 'PLAYING' || this.isBusterMode) return;
     Object.assign(this, { isAiming: true, aimPos: { x, y } });
     this.updateTrajectory();
   }
 
-  resizeCanvas() {
-    applyCanvasResize({ wrapper: this.wrapper, canvas: this.canvas, renderer: this.renderer, engine: this });
-  }
+  resizeCanvas() { applyCanvasResize({ wrapper: this.wrapper, canvas: this.canvas, renderer: this.renderer, engine: this }); }
 
   updateTrajectory() {
     this.trajectory = calculateTrajectory({
       originX: this.originX, originY: this.originY, targetX: this.aimPos.x, targetY: this.aimPos.y,
-      width: this.width, height: this.height, scale: this.scale, tierIndex: this.currentTierIndex
+      width: this.width, height: this.height, scale: this.scale, ballScale: this.ballScale, tierIndex: this.currentTierIndex
     });
   }
 
@@ -80,15 +80,13 @@ export class Engine {
     eventBus.emit('confirm:reset:open', { wasPlaying });
   }
 
-  resumeSaved() {
-    if (!restoreGameState(this)) this.start();
-  }
+  resumeSaved() { if (!restoreGameState(this)) this.start(); }
 
   start() {
     clearTimeout(this.pendingModalTimer);
     clearSavedGameState(); clearActiveContacts();
     Object.assign(this, {
-      balls: [], particles: [], score: 0, highestTier: 0, comboMultiplier: 1, comboTimer: 0,
+      balls: [], particles: [], score: 0, highestTier: 0, zoomScale: 1, comboMultiplier: 1, comboTimer: 0,
       dangerTimer: 0, isMuzzleBlocked: false, gameState: 'PLAYING', canDrop: true,
       currentTierIndex: getRandomSpawnTier(0), nextTierIndex: getRandomSpawnTier(0),
       currentIsRainbow: false, nextIsRainbow: shouldSpawnRainbow(false, 0),
@@ -101,7 +99,7 @@ export class Engine {
     eventBus.emit('buster:mode', { active: false, count: resetBusters() });
     eventBus.emit('shake:charge', { charge: 0, max: SHAKE_TARGET });
     eventBus.emit('score:update', { score: 0 });
-    eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex], isRainbow: this.nextIsRainbow });
+    eventBus.emit('next:update', { currentTier: getTier(this.currentTierIndex), nextTier: getTier(this.nextTierIndex), isRainbow: this.nextIsRainbow });
     eventBus.emit('game:started');
   }
 
@@ -113,7 +111,7 @@ export class Engine {
     clearSavedGameState();
     recordStatGameOver(this.score);
     audioManager.play('gameover');
-    eventBus.emit('game:over', { score: this.score, highestTier: TIERS[this.highestTier]?.name || '2' });
+    eventBus.emit('game:over', { score: this.score, highestTier: getTier(this.highestTier)?.name || '2' });
   }
 
   scheduleModal(eventName, payload, delay = 180) {
@@ -121,21 +119,21 @@ export class Engine {
     this.pendingModalTimer = setTimeout(() => {
       if (this.gameState !== 'PLAYING') return;
       this.pause();
-      eventBus.emit(eventName, { ...payload, score: this.score, highestTier: TIERS[this.highestTier]?.name || '2' });
+      eventBus.emit(eventName, { ...payload, score: this.score, highestTier: getTier(this.highestTier)?.name || '2' });
     }, delay);
   }
 
   handleMerge(tierIndex, spawnX, spawnY) {
     this.comboTimer = 45;
     this.comboMultiplier = Math.min(8, this.comboMultiplier + 1);
-    const pts = TIERS[tierIndex].points * this.comboMultiplier;
+    const pts = getTier(tierIndex).points * this.comboMultiplier;
     this.score += pts;
-    const nextColor = TIERS[tierIndex + 1]?.color || '#fde047';
+    const nextColor = getTier(tierIndex + 1)?.color || '#fde047';
     this.particles.push(new FloatingScore(spawnX, spawnY - 10 * this.scale, `+${pts}`, nextColor, this.scale));
     eventBus.emit('score:update', { score: this.score });
     eventBus.emit('combo:update', { multiplier: this.comboMultiplier });
     const newTier = tierIndex + 1;
-    if (newTier > this.highestTier) this.highestTier = newTier;
+    syncZoomForTier(this, newTier);
     const m = checkMilestone(newTier, this.unlockedMilestones);
     processPostMerge(this, tierIndex, newTier, spawnX, spawnY, m.isMilestone);
     saveGameState(this);
@@ -145,22 +143,22 @@ export class Engine {
       return;
     }
     if (!m.isMilestone) return;
-    const nextTier = m.nextMilestoneIndex !== null ? TIERS[m.nextMilestoneIndex] : null;
-    this.scheduleModal('milestone:unlocked', { currentTier: TIERS[m.currentTierIndex], nextTier, isWin4096: m.isWin4096, isGodlike8192: m.isGodlike8192 });
+    const nextTier = m.nextMilestoneIndex !== null ? getTier(m.nextMilestoneIndex) : null;
+    this.scheduleModal('milestone:unlocked', { currentTier: getTier(m.currentTierIndex), nextTier, isWin4096: m.isWin4096, isGodlike8192: m.isGodlike8192 });
   }
 
   handleLaunch() {
     if (this.gameState !== 'PLAYING' || !this.canDrop || this.isMuzzleBlocked || this.isBusterMode) return;
     if (!this.trajectory) this.updateTrajectory();
     const { vx, vy } = launchBallData(this.trajectory, this.scale);
-    this.balls.push(new Ball(this.originX, this.originY, this.currentTierIndex, false, vx, vy, this.scale, this.currentIsRainbow));
+    this.balls.push(new Ball(this.originX, this.originY, this.currentTierIndex, false, vx, vy, this.scale, this.currentIsRainbow, this.ballScale));
     audioManager.play('drop');
     this.currentTierIndex = this.nextTierIndex;
     this.currentIsRainbow = this.nextIsRainbow;
     this.nextTierIndex = getRandomSpawnTier(this.highestTier);
-    this.nextIsRainbow = shouldSpawnRainbow(this.currentIsRainbow, this.highestTier);
+    this.nextIsRainbow = shouldSpawnRainbow(this.currentIsRainbow, this.highestTier, this.debugRainbowMode);
     if (this.nextIsRainbow) eventBus.emit('rainbow:spawned');
-    eventBus.emit('next:update', { currentTier: TIERS[this.currentTierIndex], nextTier: TIERS[this.nextTierIndex], isRainbow: this.nextIsRainbow });
+    eventBus.emit('next:update', { currentTier: getTier(this.currentTierIndex), nextTier: getTier(this.nextTierIndex), isRainbow: this.nextIsRainbow });
     Object.assign(this, { isAiming: false, trajectory: null, canDrop: false, spawnProgress: 0 });
     saveGameState(this);
     setTimeout(() => { this.canDrop = true; }, 320);
@@ -177,9 +175,10 @@ export class Engine {
     for (let i = 0; i < this.balls.length; i++) this.balls[i].update(this.width, this.height);
     this.balls = resolveCollisions({
       balls: this.balls, particles: this.particles, width: this.width, height: this.height,
-      scale: this.scale, onMerge: (tierIdx, x, y) => this.handleMerge(tierIdx, x, y)
+      scale: this.scale, ballScale: this.ballScale, getBallScale: () => this.ballScale,
+      onMerge: (tierIdx, x, y) => this.handleMerge(tierIdx, x, y)
     });
-    const spawnR = (TIERS[this.currentTierIndex]?.radius || 15) * this.scale;
+    const spawnR = (getTier(this.currentTierIndex)?.radius || 15) * this.ballScale;
     const danger = checkDangerLimit(this.balls, this.originX, this.originY, this.dangerY, spawnR);
     this.isMuzzleBlocked = danger.isMuzzleBlocked;
     this.dangerEl?.classList.toggle('danger-active', danger.hasOverflow);
@@ -189,7 +188,7 @@ export class Engine {
 
   render() {
     this.renderer.render({
-      width: this.width, height: this.height, dangerY: this.dangerY, scale: this.scale,
+      width: this.width, height: this.height, dangerY: this.dangerY, scale: this.ballScale,
       balls: this.balls, particles: this.particles, isAiming: this.isAiming, originX: this.originX,
       originY: this.originY, currentTierIndex: this.currentTierIndex, currentIsRainbow: this.currentIsRainbow,
       trajectory: this.trajectory, spawnProgress: this.spawnProgress, isPlaying: this.gameState === 'PLAYING'

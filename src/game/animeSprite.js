@@ -65,7 +65,9 @@ export function drawAnimeBall(ctx, tier, r, center) {
   ctx.stroke();
 
   // 6. Anime Sticker Number Label
-  const fontSize = Math.max(9, Math.round(r * 0.44));
+  const digits = tier.name.length;
+  const labelRatio = digits >= 6 ? 0.31 : digits === 5 ? 0.36 : 0.44;
+  const fontSize = Math.max(9, Math.round(r * labelRatio));
   ctx.font = `700 ${fontSize}px 'Fredoka', 'Outfit', sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { spriteCache } from './spriteCache.js';
 import { updateMergeAnimation } from './ballMerge.js';
 import { drawRainbowOrb } from './rainbowDraw.js';
@@ -6,7 +6,7 @@ import { drawRainbowOrb } from './rainbowDraw.js';
 let nextBallId = 1;
 
 export class Ball {
-  constructor(x, y, tierIndex, isSpawning = false, initialVx = 0, initialVy = 0, scale = 1, isRainbow = false) {
+  constructor(x, y, tierIndex, isSpawning = false, initialVx = 0, initialVy = 0, scale = 1, isRainbow = false, ballScale = scale) {
     this.id = ++nextBallId;
     this.x = x;
     this.y = y;
@@ -14,8 +14,8 @@ export class Ball {
     this.tierIndex = isRainbow ? 2 : tierIndex;
     this.mergeSourceTier = this.tierIndex;
     this.scale = scale;
-    const t = TIERS[this.tierIndex];
-    this.radius = t.radius * scale;
+    const t = getTier(this.tierIndex);
+    this.radius = t.radius * ballScale;
     this.mass = t.mass;
     this.vx = initialVx;
     this.vy = Math.abs(initialVy) > 0.2 ? initialVy : (isSpawning ? -1.2 * scale : 0);
