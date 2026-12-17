@@ -5,10 +5,9 @@
 
 export const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'Play Now', href: '/play/' },
-  { label: 'Guides', href: '/items/' },
+  { label: 'Play Web', href: '/play/' },
+  { label: 'How to Play', href: '/items/' },
   { label: 'About', href: '/about.html' },
-  { label: 'Privacy', href: '/privacy.html' },
   { label: 'Google Play ↗', href: 'https://play.google.com/store/apps/details?id=com.samseen.blobdrop' }
 ];
 
