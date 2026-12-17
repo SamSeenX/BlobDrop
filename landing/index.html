@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlobDrop: 4096 — Physics Drop &amp; Merge Puzzle Game</title>
+  <meta name="description" content="Play BlobDrop: 4096 free in your browser or on Android. Aim, bounce, and merge squishy jelly blobs from 2 up to 4096, 8192, and beyond.">
+    <!-- Search Engine Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Canonical & OpenGraph -->
+  <meta property="og:site_name" content="BlobDrop">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BlobDrop: 4096 — Physics Drop &amp; Merge Puzzle Game">
+  <meta property="og:description" content="Play BlobDrop: 4096 free in your browser or on Android. Aim, bounce, and merge squishy jelly blobs from 2 up to 4096, 8192, and beyond.">
+  <meta property="og:url" content="https://blob.samseen.dev/">
+  <meta property="og:image" content="https://blob.samseen.dev/og-thumbnail.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="BlobDrop Emblem">
+
+  <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BlobDrop: 4096 — Physics Drop &amp; Merge Puzzle Game">
+  <meta name="twitter:description" content="Play BlobDrop: 4096 free in your browser or on Android. Aim, bounce, and merge squishy jelly blobs from 2 up to 4096, 8192, and beyond.">
+  <meta name="twitter:image" content="https://blob.samseen.dev/og-thumbnail.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="canonical" href="https://blob.samseen.dev/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "BlobDrop: 4096",
+    "operatingSystem": "Web, Android",
+    "applicationCategory": "Game",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Physics-based 2048 and 4096 drop-and-merge puzzle game with jelly collisions, combo multipliers, and endless tiers.",
+    "url": "https://blob.samseen.dev/play/"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand-logo" aria-label="BlobDrop Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <circle cx="9.5" cy="11" r="1.2" fill="currentColor" />
+        <circle cx="14.5" cy="11" r="1.2" fill="currentColor" />
+      </svg>
+      <span class="logo-text">BlobDrop</span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a href="/play/" class="nav-link">Play Now</a></li>
+        <li><a href="/items/" class="nav-link">Guides</a></li>
+        <li><a href="/about.html" class="nav-link">About</a></li>
+        <li><a href="/privacy.html" class="nav-link">Privacy</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.samseen.blobdrop" class="nav-link" target="_blank" rel="noopener noreferrer">Google Play ↗</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher-pill" role="group" aria-label="Theme Switcher">
+        <button type="button" class="theme-swatch-btn" data-theme="paper" title="Calm Paper" aria-label="Switch to Calm Paper theme" aria-pressed="true" style="--swatch-bg: #0f766e; --swatch-accent: #ff6440;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="expressive" title="Material Expressive" aria-label="Switch to Material Expressive theme" aria-pressed="false" style="--swatch-bg: #d6ebe4; --swatch-accent: #0d9488;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="graphite" title="Dark Graphite" aria-label="Switch to Dark Graphite theme" aria-pressed="false" style="--swatch-bg: #111518; --swatch-accent: #2dd4bf;"></button>
+      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Free Web PWA &amp; Android Game</span>
+      </div>
+      <h1>Drop, bounce, and merge your way to 4096 and beyond</h1>
+      <p>BlobDrop combines classic 2048 number merging with real-time 2D jelly physics. Aim your cannon, bank shots off the jar walls, chain combo multipliers, and unlock endless tiers past 8192.</p>
+
+      <div class="hero-actions">
+        <a href="/play/" class="btn btn-primary">
+          <span>Play BlobDrop Now</span>
+        </a>
+        <a href="/items/" class="btn btn-secondary">
+          <span>Read Strategy Guides</span>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.samseen.blobdrop" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          <span>Get it on Google Play ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="spec-ledger" aria-label="Game Highlights">
+      <div class="spec-cell">
+        <div class="spec-value">60 FPS</div>
+        <div class="spec-label">2D jelly physics</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-value">8192+</div>
+        <div class="spec-label">Endless merge tiers</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-value">8x</div>
+        <div class="spec-label">Max chain combo</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-value">Offline</div>
+        <div class="spec-label">Installable PWA</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-it-works">
+      <div class="section-head">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Gameplay Overview</span>
+        </div>
+        <h2 id="how-it-works">How BlobDrop works</h2>
+      </div>
+
+      <div class="ledger-grid">
+        <article class="ledger-card">
+          <h3>1. Aim &amp; Bank Shots</h3>
+          <p>Drag anywhere on the jar to preview the curved ballistic trajectory. Bank smaller blobs off the side walls to tuck them behind larger blobs or trigger chain reactions.</p>
+          <a href="/items/item-one/" class="cross-ref-link">Read Physics Guide →</a>
+        </article>
+        <article class="ledger-card">
+          <h3>2. Merge Up to Endless Tiers</h3>
+          <p>Matching blobs fuse on contact into the next power of two, from 2 all the way to 4096, 8192, 16384, and beyond. Dynamic board zoom keeps the largest unlocked blob within 60% of the jar width.</p>
+          <a href="/items/item-two/" class="cross-ref-link">View Tier &amp; Score Table →</a>
+        </article>
+        <article class="ledger-card">
+          <h3>3. Master Power-Ups</h3>
+          <p>Charge the Shake meter through merges to jostle stuck blobs, earn Cluster Busters to halve awkward blockers, and watch for rare Rainbow Wildcards that merge with any tier.</p>
+          <a href="/items/item-three/" class="cross-ref-link">Explore Power-Up Tactics →</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="ledger-grid">
+        <article class="ledger-card">
+          <h3>Is BlobDrop free to play?</h3>
+          <p>Yes. You can play the full game free in any modern browser at <a href="/play/">blob.samseen.dev/play</a> or download the native Android app on Google Play.</p>
+        </article>
+        <article class="ledger-card">
+          <h3>Does my progress save automatically?</h3>
+          <p>Yes. Your active board, high score, daily streak, and Trophy Case stats are saved locally in your browser or device so you can resume anytime, even offline.</p>
+        </article>
+        <article class="ledger-card">
+          <h3>What happens after 8192?</h3>
+          <p>Two 8192 blobs merge into 16384, 32768, and beyond. Whenever a new max blob would exceed 60% of the jar width, all blobs scale down proportionally so you can keep climbing.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="13" r="8" />
+        </svg>
+        <span>BlobDrop</span>
+      </div>
+      <p class="footer-tagline">Physics-based 2048 & 4096 drop-and-merge puzzle game.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="/">Home</a>
+      <a href="/play/">Play Now</a>
+      <a href="/items/">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="https://play.google.com/store/apps/details?id=com.samseen.blobdrop" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-credit">
+      <span>&copy; 2026 BlobDrop. Made with</span>
+      <svg class="heart-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="love">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <span>by <a href="https://buymeacoffee.com/samseen" target="_blank" rel="noopener noreferrer">SamSeen</a>.</span>
+    </p>
+    <div class="footer-legal">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="https://github.com/SamSeenX/BlobDrop/issues" target="_blank" rel="noopener noreferrer">Contact ↗</a>
+    </div>
+  </div>
+</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+/* Showcase Components: Tonal CLI Pill, Hero Preview Tray, Spec Ledger & Benchmark Table */
+
+.terminal-card {
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-card);
+  padding: 0.55rem 0.65rem 0.55rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.terminal-code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.terminal-code::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-prompt-symbol {
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-right: 0.5rem;
+  user-select: none;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-chip);
+  border: var(--card-border);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.copy-btn:hover {
+  color: var(--color-accent);
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-btn.is-copied {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Tinted Hero Preview Tray */
+.hero-tray {
+  margin-top: 1.5rem;
+  padding: 12px 12px 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.hero-tray .responsive-figure {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
+}
+
+.hero-tray img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* Tonal Architectural Spec Ledger */
+.spec-ledger {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 3.5rem;
+}
+
+.spec-cell {
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.spec-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin-top: 0.45rem;
+}
+
+/* Benchmark Table Surface */
+.benchmark-section,
+.showcase-cards-section {
+  margin: 3.5rem 0;
+}
+
+.table-card {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.benchmark-table thead tr {
+  background-color: var(--color-surface-alt);
+}
+
+.benchmark-table th {
+  padding: 0.85rem 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.benchmark-table td {
+  padding: 0.85rem 1.15rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.benchmark-table td.cell-strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.benchmark-table td.cell-accent {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .spec-ledger {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

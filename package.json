@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:web": "npm --prefix landing ci --no-audit --no-fund && npm --prefix landing run build && rm -rf dist && cp -R landing/dist dist && BUILD_TARGET=web vite build && cp public/app-ads.txt dist/app-ads.txt && node scripts/patch-play-pwa.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {

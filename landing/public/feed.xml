@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BlobDrop Feed</title>
+    <link>https://blob.samseen.dev</link>
+    <description>Latest content and architecture updates from BlobDrop.</description>
+    <atom:link href="https://blob.samseen.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 17 Dec 2026 09:45:21 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[How to Play BlobDrop & Master Jelly Physics]]></title>
+      <link>https://blob.samseen.dev/items/item-one/</link>
+      <guid>https://blob.samseen.dev/items/item-one/</guid>
+      <description><![CDATA[Learn how ballistic aiming, wall bounces, mass disparity, and danger-line timing work in BlobDrop: 4096.]]></description>
+      <pubDate>Invalid Date</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Power-Ups & High-Score Strategy]]></title>
+      <link>https://blob.samseen.dev/items/item-three/</link>
+      <guid>https://blob.samseen.dev/items/item-three/</guid>
+      <description><![CDATA[How to use Board Shake, Cluster Buster, and Rainbow Wildcard blobs to reach 4096 and 8192.]]></description>
+      <pubDate>Invalid Date</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Blob Tiers, Scoring & Endless 8192+ Scaling]]></title>
+      <link>https://blob.samseen.dev/items/item-two/</link>
+      <guid>https://blob.samseen.dev/items/item-two/</guid>
+      <description><![CDATA[Complete breakdown of BlobDrop tiers from 2 to 4096, 8192, and endless merges with combo multipliers.]]></description>
+      <pubDate>Invalid Date</pubDate>
+    </item>
+  </channel>
+</rss>
