@@ -14,14 +14,13 @@ export function getFooterHtml() {
         </svg>
         <span>BlobDrop</span>
       </div>
-      <p class="footer-tagline">Physics-based 2048 & 4096 drop-and-merge puzzle game.</p>
+      <p class="footer-tagline">Squishy, bouncy drop-and-merge puzzle fun.</p>
     </div>
     <nav class="footer-links" aria-label="Footer Navigation">
       <a href="/">Home</a>
-      <a href="/play/">Play Now</a>
-      <a href="/items/">Guides</a>
+      <a href="/play/">Play Web</a>
+      <a href="/items/">How to Play</a>
       <a href="/about.html">About</a>
-      <a href="/changelog.html">Changelog</a>
       <a href="https://play.google.com/store/apps/details?id=com.samseen.blobdrop" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
     </nav>
   </div>

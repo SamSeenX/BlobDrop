@@ -1,0 +1,114 @@
+/* Playful Game-First Landing Styles */
+.game-hero {
+  text-align: center;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+.blob-parade {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0 auto 1.5rem;
+  flex-wrap: wrap;
+}
+
+.blob-orb {
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #1f1624;
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.14), inset 0 6px 10px rgba(255, 255, 255, 0.55), 0 8px 18px rgba(0, 0, 0, 0.12);
+  border: 2.5px solid rgba(59, 29, 56, 0.75);
+  animation: blob-bob 3.2s ease-in-out infinite;
+}
+
+.blob-orb.sm { width: 42px; height: 42px; font-size: 0.9rem; background: #f9a8d4; }
+.blob-orb.md { width: 54px; height: 54px; font-size: 1rem; background: #86efac; animation-delay: 0.3s; }
+.blob-orb.lg { width: 68px; height: 68px; font-size: 1.05rem; background: #c4b5fd; animation-delay: 0.6s; }
+.blob-orb.xl { width: 82px; height: 82px; font-size: 1.15rem; background: #67e8f9; animation-delay: 0.9s; }
+.blob-orb.xxl { width: 92px; height: 92px; font-size: 1.15rem; background: #f0abfc; animation-delay: 1.2s; }
+
+@keyframes blob-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.btn-playstore {
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-playstore:hover {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.fun-section {
+  margin: 2.25rem auto;
+}
+
+.fun-section-title {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.45rem;
+}
+
+.fun-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.fun-card {
+  background: var(--color-surface);
+  border: var(--card-border);
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: var(--card-shadow);
+}
+
+.fun-emoji {
+  font-size: 1.65rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.fun-card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.08rem;
+}
+
+.fun-card p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.tier-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  background: var(--color-surface);
+  border: var(--card-border);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+
+.tier-arrow {
+  color: var(--color-muted);
+  font-weight: 700;
+}
