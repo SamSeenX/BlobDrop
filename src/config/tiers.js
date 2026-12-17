@@ -13,3 +13,34 @@ export const TIERS = [
   { level: 11, name: "4096", radius: 98, mass: 230.0, color: "#06b6d4", glow: "#0891b2", points: 4096 },
   { level: 12, name: "8192", radius: 110, mass: 320.0, color: "#d946ef", glow: "#f0abfc", points: 8192 }
 ];
+
+const extraTiers = new Map();
+
+/**
+ * Returns tier config for any non-negative tier index, dynamically generating
+ * endless tiers above 8192 while inheriting colors from the active theme.
+ */
+export function getTier(index) {
+  if (!index || index <= 0) return TIERS[0];
+  if (index < TIERS.length) return TIERS[index];
+
+  const base = TIERS[(index - 1) % TIERS.length];
+  let cached = extraTiers.get(index);
+  if (!cached) {
+    const extra = index - (TIERS.length - 1);
+    cached = {
+      level: index,
+      name: String(2 ** (index + 1)),
+      radius: 110 + extra * 12,
+      mass: Math.round(320 * Math.pow(1.4, extra)),
+      color: base.color,
+      glow: base.glow,
+      points: 2 ** (index + 1)
+    };
+    extraTiers.set(index, cached);
+  } else {
+    cached.color = base.color;
+    cached.glow = base.glow;
+  }
+  return cached;
+}

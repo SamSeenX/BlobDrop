@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 
 export function calculateTrajectory({
   originX,
@@ -8,6 +8,7 @@ export function calculateTrajectory({
   width,
   height,
   scale = 1,
+  ballScale = scale,
   tierIndex = 0
 }) {
   let dx = targetX - originX;
@@ -25,8 +26,8 @@ export function calculateTrajectory({
   let simX = originX;
   let simY = originY;
 
-  const tier = TIERS[tierIndex] || TIERS[0];
-  const radius = tier.radius * scale;
+  const tier = getTier(tierIndex);
+  const radius = tier.radius * ballScale;
   const gravity = 0.40 * scale;
   const floorY = height - 20 - radius;
 

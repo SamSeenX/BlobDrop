@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { Ball } from './ball.js';
 import { Particle, Shockwave } from './particle.js';
 import { audioManager } from '../audio/sound.js';
@@ -26,7 +26,6 @@ function detectMerges(balls, scale = 1) {
       if (!isWildcard && b1.tierIndex !== b2.tierIndex) continue;
 
       const target = isWildcard ? (b1.isRainbow ? b2 : b1) : b1;
-      if (target.tierIndex >= TIERS.length - 1) continue;
 
       const contactDist = b1.radius + b2.radius + contactBuffer;
       const dx = b2.x - b1.x, dy = b2.y - b1.y;
@@ -54,7 +53,7 @@ function detectMerges(balls, scale = 1) {
   }
 }
 
-export function resolveCollisions({ balls, particles, width, height, scale = 1, onMerge }) {
+export function resolveCollisions({ balls, particles, width, height, scale = 1, ballScale = scale, getBallScale = null, onMerge }) {
   const newBalls = [], n = balls.length;
   detectMerges(balls, scale);
   const restitutionThreshold = 0.6 * scale;
@@ -158,22 +157,22 @@ export function resolveCollisions({ balls, particles, width, height, scale = 1, 
   for (let i = 0; i < n; i++) {
     const b = balls[i];
     if (b.isMerging && b.toRemove && b.isMergeLeader) {
-      const nextTier = b.nextTier, color = TIERS[nextTier].color;
+      const nextTier = b.nextTier, color = getTier(nextTier).color;
       let spawnX = b.targetX, spawnY = b.targetY;
-      const ballScale = b.scale || scale;
-      const nextRadius = TIERS[nextTier].radius * ballScale;
+      if (onMerge) onMerge(b.mergeSourceTier ?? b.tierIndex, spawnX, spawnY);
+      const activeBallScale = getBallScale ? getBallScale() : ballScale;
+      const nextRadius = getTier(nextTier).radius * activeBallScale;
 
       if (width && height) {
         spawnX = Math.max(nextRadius, Math.min(width - nextRadius, spawnX));
         spawnY = Math.max(nextRadius, Math.min(height - 20 - nextRadius, spawnY));
       }
 
-      particles.push(new Shockwave(spawnX, spawnY, color, nextRadius * 1.6, ballScale));
-      for (let p = 0; p < 14; p++) particles.push(new Particle(spawnX, spawnY, color, ballScale));
+      particles.push(new Shockwave(spawnX, spawnY, color, nextRadius * 1.6, scale));
+      for (let p = 0; p < 14; p++) particles.push(new Particle(spawnX, spawnY, color, scale));
 
       audioManager.play('merge');
-      if (onMerge) onMerge(b.mergeSourceTier ?? b.tierIndex, spawnX, spawnY);
-      newBalls.push(new Ball(spawnX, spawnY, nextTier, true, b.vx, b.vy, ballScale));
+      newBalls.push(new Ball(spawnX, spawnY, nextTier, true, b.vx, b.vy, scale, false, activeBallScale));
     }
   }
 

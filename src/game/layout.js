@@ -1,6 +1,49 @@
+import { getTier } from '../config/tiers.js';
+
 export const BASE_WIDTH = 360;
 export const BASE_HEIGHT = 540;
 export const ASPECT_RATIO = 2 / 3;
+export const MAX_BALL_WIDTH_RATIO = 0.6;
+
+/**
+ * Computes the zoom multiplier so the largest unlocked ball never exceeds 60% of BASE_WIDTH.
+ */
+export function computeZoomScale(highestTier = 0) {
+  const maxRadius = getTier(highestTier).radius;
+  return Math.min(1, (BASE_WIDTH * (MAX_BALL_WIDTH_RATIO / 2)) / maxRadius);
+}
+
+/**
+ * Rescales active balls toward the floor center when zoomScale changes on a milestone unlock.
+ */
+export function applyZoomToBalls(balls, zoomRatio, width, height) {
+  if (!balls || !zoomRatio || zoomRatio === 1) return;
+  const anchorX = width / 2;
+  const anchorY = height - 20;
+  for (let i = 0; i < balls.length; i++) {
+    const b = balls[i];
+    b.x = anchorX + (b.x - anchorX) * zoomRatio;
+    b.y = anchorY + (b.y - anchorY) * zoomRatio;
+    b.targetX = anchorX + (b.targetX - anchorX) * zoomRatio;
+    b.targetY = anchorY + (b.targetY - anchorY) * zoomRatio;
+    b.offsetX *= zoomRatio;
+    b.offsetY *= zoomRatio;
+    b.radius *= zoomRatio;
+  }
+}
+
+/**
+ * Updates highestTier and shrinks active balls when a new tier exceeds the 60% width cap.
+ */
+export function syncZoomForTier(engine, newTier) {
+  if (newTier <= engine.highestTier) return;
+  engine.highestTier = newTier;
+  const nextZoom = computeZoomScale(newTier);
+  if (nextZoom < engine.zoomScale) {
+    applyZoomToBalls(engine.balls, nextZoom / engine.zoomScale, engine.width, engine.height);
+    engine.zoomScale = nextZoom;
+  }
+}
 
 export function computeGameLayout(wrapper) {
   if (!wrapper) return null;

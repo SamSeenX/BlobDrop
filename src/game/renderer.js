@@ -1,4 +1,4 @@
-import { TIERS } from '../config/tiers.js';
+import { getTier } from '../config/tiers.js';
 import { spriteCache } from './spriteCache.js';
 import { drawRainbowOrb } from './rainbowDraw.js';
 
@@ -58,7 +58,7 @@ export class Renderer {
   }
 
   drawCannon({ originX, originY, currentTierIndex, currentIsRainbow, isAiming, trajectory, spawnProgress = 1, scale = 1 }) {
-    const tier = TIERS[currentIsRainbow ? 2 : currentTierIndex];
+    const tier = getTier(currentIsRainbow ? 2 : currentTierIndex);
     if (!tier) return;
 
     if (isAiming && trajectory) this.drawTrajectory(trajectory, tier);
