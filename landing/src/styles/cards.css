@@ -1,0 +1,189 @@
+/* Article, Collection & Showcase Folio Cards */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 4rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0.45rem 0;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.card h3 a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  color: var(--color-accent);
+}
+
+.card p {
+  color: var(--color-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+/* Tinted Cover Trays for Visual Showcase */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.folio-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.folio-card:hover {
+  transform: translateY(-3px);
+}
+
+.folio-card:active {
+  transform: scale(0.985);
+}
+
+.folio-tray {
+  background-color: var(--color-surface-alt);
+  padding: 10px 10px 0;
+}
+
+.folio-tray img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px 10px 0 0;
+}
+
+.folio-body {
+  padding: 1rem 1.25rem 1.2rem;
+}
+
+.folio-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--badge-ink);
+  margin-bottom: 0.3rem;
+}
+
+.folio-body h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.banner-tray {
+  margin-top: 1.5rem;
+  padding: 12px 12px 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.banner-tray .responsive-figure {
+  margin: 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
+}
+
+/* Wide Split Feature Card & Compact List Rows */
+.wide-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1.6fr;
+  gap: 1.5rem;
+  align-items: center;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.wide-card-tray {
+  background-color: var(--color-surface-alt);
+  border-radius: calc(var(--radius-card) - 4px);
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  color: var(--color-accent);
+}
+
+.wide-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+.compact-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .wide-card {
+    grid-template-columns: 1fr;
+  }
+
+  .compact-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

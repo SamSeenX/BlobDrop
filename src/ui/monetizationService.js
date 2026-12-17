@@ -12,6 +12,7 @@ class MonetizationService {
     this.activeSlots = new Map();
     this.slotListeners = new Map();
     this.slotFailed = false;
+    this.lastAdError = null;
   }
 
   async init() {
@@ -93,6 +94,8 @@ class MonetizationService {
       const failHandle = await feed.addListener(this.NativeAdPluginEvents.FailedToLoad, async (err) => {
         if (settled || (err?.slotKey && err.slotKey !== slotKey)) return;
         this.slotFailed = true;
+        this.lastAdError = err || null;
+        console.warn('[AdMob] Native FailedToLoad:', err?.code ?? err?.message ?? err);
         attempts++;
         if (attempts < maxRetries) {
           setTimeout(async () => {
@@ -130,7 +133,7 @@ class MonetizationService {
       if (slotState !== 'loaded') {
         watchdog = setTimeout(() => {
           if (feed.slots?.get?.(slotKey)?.status !== 'loaded') triggerFallback();
-        }, 3200);
+        }, 5000);
       }
       return true;
     } catch {
