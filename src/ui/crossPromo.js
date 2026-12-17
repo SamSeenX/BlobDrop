@@ -1,6 +1,8 @@
+const BASE = import.meta.env.BASE_URL || './';
+
 const PROMO_VARIANTS = [
   {
-    iconSrc: '/assets/promo/elorun-icon.webp',
+    iconSrc: `${BASE}assets/promo/elorun-icon.webp`,
     title: 'EloRun: Chess Puzzles',
     tagline: '100K+ puzzles, level up your tactics!',
     badge: '♟️ Free Chess Trainer',
@@ -9,7 +11,7 @@ const PROMO_VARIANTS = [
     ctaBg: 'linear-gradient(135deg, #f59e0b, #d97706)'
   },
   {
-    iconSrc: '/assets/promo/zencash-icon.webp',
+    iconSrc: `${BASE}assets/promo/zencash-icon.webp`,
     title: 'ZenCash: Master Money',
     tagline: 'Wealth projections & budget manager',
     badge: '💰 Smart Expense Suite',
@@ -18,7 +20,7 @@ const PROMO_VARIANTS = [
     ctaBg: 'linear-gradient(135deg, #10b981, #059669)'
   },
   {
-    iconSrc: '/assets/promo/elorun-icon.webp',
+    iconSrc: `${BASE}assets/promo/elorun-icon.webp`,
     title: 'EloRun: Brain Trainer',
     tagline: 'Climb the Global EloBoard today!',
     badge: '🏆 112,000+ Master Puzzles',
@@ -27,7 +29,7 @@ const PROMO_VARIANTS = [
     ctaBg: 'linear-gradient(135deg, #ef4444, #dc2626)'
   },
   {
-    iconSrc: '/assets/promo/zencash-icon.webp',
+    iconSrc: `${BASE}assets/promo/zencash-icon.webp`,
     title: 'ZenCash: Finance Suite',
     tagline: 'Take absolute control of your cash flow',
     badge: '📈 Precision Wealth Growth',
