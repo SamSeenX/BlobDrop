@@ -75,6 +75,15 @@
   color: var(--text-dim);
   border: 1px solid rgba(148, 163, 184, 0.2);
   opacity: 0.45;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-chip:active { transform: scale(0.95); }
+
+.stat-chip.selected {
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
 }
 
 .stat-chip.unlocked {
@@ -91,8 +100,9 @@
 }
 
 [data-theme="pastel"] .stat-box {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border-color: rgba(244, 114, 182, 0.35);
+  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.1);
 }
 
 [data-theme="pastel"] .stat-val {
@@ -103,6 +113,10 @@
   background: rgba(244, 114, 182, 0.14);
   color: #be185d;
   border-color: rgba(244, 114, 182, 0.55);
+}
+
+[data-theme="pastel"] .stat-chip.selected {
+  box-shadow: 0 0 0 2px rgba(190, 24, 93, 0.45);
 }
 
 .shake-btn-wrap { position: relative; display: inline-flex; }
@@ -136,12 +150,6 @@
 }
 
 .shake-tooltip.hidden { display: none; }
-
-[data-theme="pastel"] .stat-box {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(244, 114, 182, 0.35);
-  box-shadow: 0 2px 8px rgba(244, 114, 182, 0.1);
-}
 
 [data-theme="pastel"] .shake-tooltip {
   background: rgba(255, 255, 255, 0.96);
