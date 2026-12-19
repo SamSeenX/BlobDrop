@@ -262,6 +262,13 @@
 
       <!-- Player Stats & Trophy Case Modal Overlay -->
       <div id="statsOverlay" class="game-overlay hidden opacity-0 pointer-events-none">
+        <div id="statsToast" class="stats-toast hidden" role="status" aria-live="polite">
+          <div class="stats-toast-head">
+            <span id="statsToastTitle" class="stats-toast-title"></span>
+            <button id="statsToastClose" type="button" class="stats-toast-close" aria-label="Dismiss">&times;</button>
+          </div>
+          <p id="statsToastDesc" class="stats-toast-desc"></p>
+        </div>
         <div class="overlay-modal modal-card stats-modal">
           <div class="overlay-icon-wrap stats-badge">
             <span>🏆</span>
